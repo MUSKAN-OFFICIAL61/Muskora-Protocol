@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MUSKORA | The Unknown Signal</title>
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="page10.css">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="brand">
+                MUSKORA <span>// INVESTIGATION SYSTEM</span>
+            </div>
+
+            <div class="page-indicator">
+                CASE FILE 10 <span>●</span>
+            </div>
+
+        </header>
+
+
+        <main class="main-container">
+
+            <!-- INTRO -->
+            <section class="heading-section">
+
+                <div class="eyebrow">
+                    CLASSIFIED TRANSMISSION // UNKNOWN SOURCE
+                </div>
+
+                <h1>THE UNKNOWN <span>SIGNAL</span></h1>
+
+                <p class="subtitle">
+                    CORE sealed. Transmission still active.
+                </p>
+
+            </section>
+
+
+            <!-- ALERT -->
+            <section class="alert-box">
+
+                <div class="alert-icon">!</div>
+
+                <div>
+                    <h3>UNIDENTIFIED SIGNAL DETECTED</h3>
+
+                    <p>
+                        An external transmission has entered the investigation network.
+                        Its source does not match any registered device.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- STORY -->
+            <section class="story-panel">
+
+                <div class="section-label">
+                    INCOMING TRANSMISSION
+                </div>
+
+                <div class="transmission">
+
+                    <p class="transmission-line">
+                        > CORE CONTAINMENT CONFIRMED.
+                    </p>
+
+                    <p class="transmission-line">
+                        > OBSERVER PROCESS: UNKNOWN.
+                    </p>
+
+                    <p class="transmission-line">
+                        > SIGNAL ORIGIN: UNIDENTIFIED.
+                    </p>
+
+                    <p class="transmission-message">
+                        "You sealed the CORE."
+                    </p>
+
+                    <p class="transmission-message">
+                        "But you forgot something."
+                    </p>
+
+                    <p class="transmission-message highlight">
+                        "I was never inside it."
+                    </p>
+
+                </div>
+
+                <p class="story-note">
+                    The transmission suddenly stops. Three recovered records
+                    appear on your terminal.
+                </p>
+
+            </section>
+
+
+            <!-- OBJECTIVE -->
+            <section class="instructions">
+
+                <div class="section-label">YOUR OBJECTIVE</div>
+
+                <h2>Reconstruct the original system timeline.</h2>
+
+                <p>
+                    Three system records have been recovered from the archive.
+                    Their timestamps are out of order.
+                </p>
+
+                <p>
+                    Arrange the records from the earliest event to the latest event
+                    to decode the hidden transmission.
+                </p>
+
+            </section>
+
+
+            <!-- PUZZLE -->
+            <section class="puzzle-panel">
+
+                <div class="puzzle-header">
+
+                    <div>
+                        <div class="section-label">DATA RECOVERY TERMINAL</div>
+
+                        <h2>Reconstruct Timeline</h2>
+                    </div>
+
+                    <div class="status-tag">
+                        03 RECORDS
+                    </div>
+
+                </div>
+
+
+                <!-- RECORDS -->
+                <div class="records-container">
+
+                    <div class="records-heading">
+                        RECOVERED SYSTEM RECORDS
+                    </div>
+
+                    <div id="recordsList" class="records-list">
+
+                        <!-- JS GENERATED -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORDER AREA -->
+                <div class="order-container">
+
+                    <div class="order-heading">
+
+                        <div>
+                            <div class="section-label">
+                                TIMELINE RECONSTRUCTION
+                            </div>
+
+                            <h3>Your Selected Order</h3>
+                        </div>
+
+                        <span id="orderCount">0 / 3</span>
+
+                    </div>
+
+
+                    <div id="selectedRecords" class="selected-records">
+
+                        <div class="empty-message">
+                            Select records in chronological order.
+                        </div>
+
+                    </div>
+
+
+                    <div class="puzzle-actions">
+
+                        <button id="resetBtn" class="reset-btn">
+                            RESET ORDER
+                        </button>
+
+                        <button id="verifyBtn" class="verify-btn">
+                            DECODE TRANSMISSION →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEEDBACK -->
+                <div id="feedback" class="feedback hidden">
+
+                    <h3 id="feedbackTitle"></h3>
+
+                    <p id="feedbackText"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- DECODED MESSAGE -->
+            <section id="decodedPanel" class="decoded-panel hidden">
+
+                <div class="success-icon">✓</div>
+
+                <div class="section-label">
+                    TRANSMISSION DECRYPTED
+                </div>
+
+                <h2>THE TRUTH <span>REVEALED.</span></h2>
+
+                <div class="decoded-terminal">
+
+                    <div class="terminal-header">
+                        <span>UNKNOWN_SOURCE.log</span>
+                        <span class="terminal-live">DECRYPTED</span>
+                    </div>
+
+                    <div class="decoded-content">
+
+                        <p>> SYSTEM TIMELINE RESTORED.</p>
+
+                        <p>> OBSERVER ORIGIN IDENTIFIED.</p>
+
+                        <br>
+
+                        <p class="message">
+                            "You are looking for a person."
+                        </p>
+
+                        <p class="message">
+                            "But I was created from every investigation
+                            you thought was erased."
+                        </p>
+
+                        <p class="message">
+                            "Every report. Every recording. Every deleted file."
+                        </p>
+
+                        <p class="message highlight">
+                            "I AM THE ARCHIVE."
+                        </p>
+
+                        <br>
+
+                        <p class="message">
+                            "And you just preserved me."
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="final-warning">
+
+                    <span>!</span>
+
+                    THE ORIGINAL ARCHIVE MAY NOT BE WHAT YOU THINK IT IS.
+
+                </div>
+
+
+                <button id="continueBtn" class="continue-btn">
+                    OPEN NEXT CASE FILE →
+                </button>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <span>MUSKORA INVESTIGATION DIVISION</span>
+
+            <span>UNAUTHORIZED ACCESS IS PROHIBITED</span>
+
+        </footer>
+
+    </div>
+
+
+    <script src="page10.js"></script>
+
+</body>
+
+</html>
