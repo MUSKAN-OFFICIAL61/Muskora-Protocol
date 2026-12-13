@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ROOM 09 | FILE_0</title>
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="page6.css">
+
+</head>
+
+<body>
+
+<main class="room-screen">
+
+    <header class="room-header">
+
+        <div class="brand">
+            <span class="brand-indicator"></span>
+            FILE_0
+            <span>/ ROOM 09</span>
+        </div>
+
+        <div class="room-status">
+            ● INVESTIGATION ACTIVE
+        </div>
+
+        <div class="room-number">
+            LOCATION: 09
+        </div>
+
+    </header>
+
+
+    <section class="room-container">
+
+        <div class="room-topline">
+
+            <span>INVESTIGATION AREA // 001</span>
+
+            <span>RESTRICTED LOCATION</span>
+
+        </div>
+
+
+        <div class="room-heading">
+
+            <span class="eyebrow">UNKNOWN SIGNAL LOCATION</span>
+
+            <h1>ROOM <span>09</span></h1>
+
+            <p>
+                THE SOURCE WAS NEVER OUTSIDE.
+                IT WAS HERE ALL ALONG.
+            </p>
+
+        </div>
+
+
+        <div class="room-description">
+
+            <h3>LOCATION REPORT</h3>
+
+            <p>
+                You have entered Room 09.
+
+                The room appears abandoned.
+                Dust covers the desk, the computer is still running,
+                and several investigation records remain untouched.
+
+                Someone was working here before the system went offline.
+
+                Your task is to investigate the room and discover
+                what happened.
+            </p>
+
+        </div>
+
+
+        <!-- ROOM OBJECTS -->
+
+        <div class="investigation-section">
+
+            <div class="section-heading">
+
+                <h2>INVESTIGATE THE ROOM</h2>
+
+                <span id="investigationCount">0 / 4 FOUND</span>
+
+            </div>
+
+
+            <div class="object-grid">
+
+
+                <button class="object-card" data-object="desk">
+
+                    <span class="object-icon">▤</span>
+
+                    <h3>WORK DESK</h3>
+
+                    <p>Old documents and handwritten notes.</p>
+
+                    <span class="inspect-label">INSPECT →</span>
+
+                    <span class="found-label">EVIDENCE FOUND ✓</span>
+
+                </button>
+
+
+                <button class="object-card" data-object="computer">
+
+                    <span class="object-icon">▣</span>
+
+                    <h3>COMPUTER</h3>
+
+                    <p>An active workstation with corrupted data.</p>
+
+                    <span class="inspect-label">INSPECT →</span>
+
+                    <span class="found-label">EVIDENCE FOUND ✓</span>
+
+                </button>
+
+
+                <button class="object-card" data-object="cabinet">
+
+                    <span class="object-icon">▥</span>
+
+                    <h3>FILE CABINET</h3>
+
+                    <p>Restricted investigation records.</p>
+
+                    <span class="inspect-label">INSPECT →</span>
+
+                    <span class="found-label">EVIDENCE FOUND ✓</span>
+
+                </button>
+
+
+                <button class="object-card" data-object="wall">
+
+                    <span class="object-icon">▧</span>
+
+                    <h3>WALL NOTES</h3>
+
+                    <p>Strange markings left behind.</p>
+
+                    <span class="inspect-label">INSPECT →</span>
+
+                    <span class="found-label">EVIDENCE FOUND ✓</span>
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- EVIDENCE PANEL -->
+
+        <section class="evidence-panel">
+
+            <div class="evidence-header">
+
+                <span>◈ EVIDENCE RECORD</span>
+
+                <span>ROOM 09</span>
+
+            </div>
+
+
+            <div id="evidenceContent">
+
+                <p class="empty-evidence">
+                    No evidence collected.
+
+                    <br><br>
+
+                    Select an object to investigate.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERACTION PANEL -->
+
+        <section class="interaction-panel" id="interactionPanel">
+
+            <span class="interaction-label">
+                INVESTIGATION LOG
+            </span>
+
+            <p id="interactionMessage">
+                Awaiting investigation...
+            </p>
+
+        </section>
+
+
+        <!-- NEXT BUTTON -->
+
+        <button id="nextButton" disabled>
+
+            COMPLETE INVESTIGATION
+
+            <span>→</span>
+
+        </button>
+
+
+        <p class="bottom-note">
+            FILE_0 // EVERY DETAIL MATTERS.
+        </p>
+
+
+    </section>
+
+
+    <footer class="room-footer">
+
+        <span>CLASSIFIED INVESTIGATION</span>
+
+        <span>06 / ???</span>
+
+    </footer>
+
+
+</main>
+
+
+<script src="page6.js"></script>
+
+</body>
+</html>

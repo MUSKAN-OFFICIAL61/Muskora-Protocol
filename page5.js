@@ -230,6 +230,8 @@ function showHelp() {
 
     printMessage("clear             - Clear terminal");
 
+    printMessage("enter room 09     - Enter ROOM 09");
+
 }
 
 
@@ -295,7 +297,7 @@ function openFile() {
         discoveredFiles.push("signal.log");
 
         saveProgress();
-
+ updateMissionGuide();
     }
 
     printMessage("OPENING signal.log...", "success-line");
@@ -357,6 +359,7 @@ function readFile() {
         printMessage("INVESTIGATION RECORD UPDATED.");
 
         updateClues();
+        updateMissionGuide();
 
     }
 
@@ -395,7 +398,7 @@ function showHint() {
 
     else {
 
-        printMessage("HINT: A NEW INVESTIGATION AREA WILL BE UNLOCKED.");
+        printMessage("HINT: TYPE 'enter room 09' TO ACCESS THE NEXT INVESTIGATION AREA.");
 
     }
 
@@ -415,6 +418,36 @@ function clearTerminal() {
 }
 
 
+// ENTER ROOM 09 COMMAND
+
+function enterRoom09() {
+
+    if (completedObjectives.includes(3)) {
+
+        printMessage("ACCESS GRANTED: ROOM 09 UNLOCKED", "success-line");
+
+        printMessage("REDIRECTING TO ROOM 09...");
+
+        setTimeout(function () {
+
+            window.location.href = "page6.html";
+
+        }, 1500);
+
+    }
+
+    else {
+
+        printMessage(
+            "ACCESS DENIED: COMPLETE PREVIOUS OBJECTIVES FIRST.",
+            "error-line"
+        );
+
+    }
+
+}
+
+
 // COMMAND PROCESSOR
 
 function executeCommand(command) {
@@ -430,36 +463,67 @@ function executeCommand(command) {
     switch (input) {
 
         case "help":
+
             showHelp();
+
             break;
+
 
         case "status":
+
             showStatus();
+
             break;
+
 
         case "ls":
+
             listFiles();
+
             break;
+
 
         case "scan":
+
             scanSystem();
+
             break;
+
 
         case "open signal.log":
+
             openFile();
+
             break;
+
 
         case "read signal.log":
+
             readFile();
+
             break;
+
 
         case "hint":
+
             showHint();
+
             break;
 
+
         case "clear":
+
             clearTerminal();
+
             break;
+
+
+        case "enter room 09":
+
+            enterRoom09();
+
+            break;
+
 
         default:
 
@@ -495,3 +559,45 @@ commandForm.addEventListener("submit", function (event) {
 // INITIAL FOCUS
 
 commandInput.focus();
+
+
+function updateMissionGuide() {
+
+    const guide = document.getElementById("missionGuideText");
+
+    if (!completedObjectives.includes(1)) {
+
+        guide.innerHTML =
+            'Type <code>ls</code> to access system records.';
+
+    }
+
+    else if (!completedObjectives.includes(2)) {
+
+        guide.innerHTML =
+            'Type <code>scan</code> to locate suspicious files.';
+
+    }
+
+    else if (!discoveredFiles.includes("signal.log")) {
+
+        guide.innerHTML =
+            'Type <code>open signal.log</code> to inspect the suspicious file.';
+
+    }
+
+    else if (!completedObjectives.includes(3)) {
+
+        guide.innerHTML =
+            'Type <code>read signal.log</code> to discover the first clue.';
+
+    }
+
+    else {
+
+        guide.innerHTML =
+            'ACCESS UNLOCKED! Type <code>enter room 09</code> to continue.';
+
+    }
+
+}

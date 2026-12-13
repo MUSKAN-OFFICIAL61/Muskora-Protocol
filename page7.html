@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FILE_0 | CASE RECONSTRUCTION</title>
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="page7.css">
+</head>
+
+<body>
+
+<main class="evidence-screen">
+
+    <!-- HEADER -->
+
+    <header class="evidence-header">
+
+        <div class="brand">
+            <span class="brand-dot"></span>
+            FILE_0
+            <span>/ CASE RECONSTRUCTION</span>
+        </div>
+
+        <div class="header-status">
+            ● FORENSIC ANALYSIS ACTIVE
+        </div>
+
+        <div class="case-number">
+            CASE ID: 009
+        </div>
+
+    </header>
+
+
+    <section class="main-container">
+
+        <!-- TOPLINE -->
+
+        <div class="topline">
+
+            <span>INVESTIGATION // 002</span>
+
+            <span>CLASSIFIED ACCESS ONLY</span>
+
+        </div>
+
+
+        <!-- TITLE -->
+
+        <section class="hero-section">
+
+            <span class="eyebrow">
+                PHASE 02 // EVIDENCE ANALYSIS
+            </span>
+
+            <h1>
+                THE <span>TRUTH</span><br>
+                IS HIDDEN.
+            </h1>
+
+            <p>
+                FOUR PIECES OF EVIDENCE.
+                ONE UNFINISHED INVESTIGATION.
+            </p>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="briefing-panel">
+
+            <div class="briefing-label">
+                ◈ INVESTIGATION BRIEFING
+            </div>
+
+            <h3>CASE RECONSTRUCTION REQUIRED</h3>
+
+            <p>
+                Your investigation inside ROOM 09 has uncovered
+                four critical pieces of evidence.
+
+                Someone deliberately shut down the system.
+                The original investigation was never officially closed.
+
+                Analyse the collected evidence carefully.
+                Reconstruct what happened and identify the truth.
+            </p>
+
+        </section>
+
+
+        <!-- EVIDENCE -->
+
+        <section class="evidence-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="small-label">YOUR FINDINGS</span>
+                    <h2>COLLECTED EVIDENCE</h2>
+                </div>
+
+                <span id="evidenceCount">0 / 4 VERIFIED</span>
+
+            </div>
+
+
+            <div class="evidence-grid">
+
+                <div class="evidence-card">
+
+                    <span class="evidence-number">EVIDENCE_01</span>
+
+                    <div class="evidence-icon">▤</div>
+
+                    <h3>HANDWRITTEN NOTE</h3>
+
+                    <p>
+                        The investigation was never officially closed.
+                    </p>
+
+                    <span class="evidence-status">● VERIFIED</span>
+
+                </div>
+
+
+                <div class="evidence-card">
+
+                    <span class="evidence-number">EVIDENCE_02</span>
+
+                    <div class="evidence-icon">▣</div>
+
+                    <h3>COMPUTER RECORD</h3>
+
+                    <p>
+                        System shutdown was initiated from inside ROOM 09.
+                    </p>
+
+                    <span class="evidence-status">● VERIFIED</span>
+
+                </div>
+
+
+                <div class="evidence-card">
+
+                    <span class="evidence-number">EVIDENCE_03</span>
+
+                    <div class="evidence-icon">▥</div>
+
+                    <h3>CLASSIFIED DOCUMENT</h3>
+
+                    <p>
+                        The original operator was identified as OPERATOR_09.
+                    </p>
+
+                    <span class="evidence-status">● VERIFIED</span>
+
+                </div>
+
+
+                <div class="evidence-card">
+
+                    <span class="evidence-number">EVIDENCE_04</span>
+
+                    <div class="evidence-icon">▧</div>
+
+                    <h3>WALL MARKINGS</h3>
+
+                    <p>
+                        A warning reads: DON'T TRUST THE SYSTEM LOGS.
+                    </p>
+
+                    <span class="evidence-status">● VERIFIED</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYSIS -->
+
+        <section class="analysis-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="small-label">DEDUCTION TERMINAL</span>
+                    <h2>RECONSTRUCT THE CASE</h2>
+                </div>
+
+                <span id="questionProgress">01 / 03</span>
+
+            </div>
+
+
+            <!-- PROGRESS BAR -->
+
+            <div class="progress-track">
+
+                <div id="progressBar"></div>
+
+            </div>
+
+
+            <!-- QUESTION PANEL -->
+
+            <div class="question-panel" id="questionPanel">
+
+                <div class="question-top">
+
+                    <span id="questionTag">
+                        QUESTION_01
+                    </span>
+
+                    <span class="question-type">
+                        EVIDENCE ANALYSIS
+                    </span>
+
+                </div>
+
+
+                <h2 id="questionTitle">
+                    Who was operating the system?
+                </h2>
+
+
+                <p id="questionDescription">
+                    Analyse the classified document discovered
+                    inside ROOM 09.
+                </p>
+
+
+                <div class="options-container" id="optionsContainer">
+
+                    <button class="answer-option" data-answer="A">
+                        <span>A</span>
+                        <span>OPERATOR_07</span>
+                        <span>→</span>
+                    </button>
+
+                    <button class="answer-option" data-answer="B">
+                        <span>B</span>
+                        <span>OPERATOR_09</span>
+                        <span>→</span>
+                    </button>
+
+                    <button class="answer-option" data-answer="C">
+                        <span>C</span>
+                        <span>OPERATOR_12</span>
+                        <span>→</span>
+                    </button>
+
+                    <button class="answer-option" data-answer="D">
+                        <span>D</span>
+                        <span>UNKNOWN OPERATOR</span>
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+
+                <!-- FEEDBACK -->
+
+                <div class="answer-feedback" id="answerFeedback">
+
+                    <span id="feedbackIcon">◈</span>
+
+                    <p id="feedbackMessage">
+                        Select your deduction to continue.
+                    </p>
+
+                </div>
+
+
+                <button id="nextQuestion" disabled>
+
+                    CONFIRM DEDUCTION
+
+                    <span>→</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL REVELATION -->
+
+        <section class="revelation-section" id="revelationSection">
+
+            <div class="revelation-icon">◈</div>
+
+            <span class="small-label">
+                INVESTIGATION COMPLETE
+            </span>
+
+            <h2>CASE <span>RECONSTRUCTED.</span></h2>
+
+            <div class="revelation-line"></div>
+
+            <div class="revelation-content">
+
+                <p>OPERATOR_09 WAS INSIDE ROOM 09.</p>
+
+                <p>THE SHUTDOWN WAS NOT AN ACCIDENT.</p>
+
+                <p>SOMEONE DELIBERATELY ERASED THE SYSTEM.</p>
+
+            </div>
+
+            <div class="final-message">
+
+                BUT THE BIGGEST QUESTION REMAINS...
+
+                <h3>WHO WAS OPERATOR_09?</h3>
+
+            </div>
+
+            <p class="revelation-note">
+                CASE STATUS: PARTIALLY SOLVED
+            </p>
+
+            <button id="continueButton">
+
+                ACCESS NEXT INVESTIGATION
+
+                <span>→</span>
+
+            </button>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <p class="bottom-note">
+            FILE_0 // THE TRUTH LEAVES TRACES.
+        </p>
+
+    </section>
+
+
+    <footer class="evidence-footer">
+
+        <span>CLASSIFIED INVESTIGATION</span>
+
+        <span>07 / ???</span>
+
+    </footer>
+
+</main>
+
+
+<script src="page7.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,619 @@
+/* =================================
+   MUSKORA - PAGE 06
+   ROOM 09
+================================= */
+
+.room-screen {
+
+    min-height: 100vh;
+
+    padding: 100px 30px 80px;
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 113, 135, 0.12),
+            transparent 65%
+        ),
+        #05090e;
+
+    color: var(--text-primary);
+
+}
+
+
+/* HEADER */
+
+.room-header {
+
+    position: absolute;
+
+    top: 30px;
+    left: 45px;
+    right: 45px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+}
+
+.brand {
+
+    color: var(--cyan);
+
+}
+
+.room-header .brand span:last-child {
+
+    color: var(--text-secondary);
+
+}
+
+.room-status {
+
+    color: #27e58a;
+
+}
+
+.room-number {
+
+    color: var(--text-secondary);
+
+}
+
+
+/* CONTAINER */
+
+.room-container {
+
+    width: min(100%, 950px);
+
+    margin: auto;
+
+}
+
+
+/* TOPLINE */
+
+.room-topline {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--border);
+
+    color: var(--cyan-dim);
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* HEADING */
+
+.room-heading {
+
+    padding: 45px 0 30px;
+
+}
+
+.eyebrow {
+
+    color: var(--red);
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+}
+
+.room-heading h1 {
+
+    font-size: clamp(55px, 9vw, 90px);
+
+    letter-spacing: 8px;
+
+    margin: 15px 0;
+
+}
+
+.room-heading h1 span {
+
+    color: var(--cyan);
+
+}
+
+.room-heading p {
+
+    color: var(--text-secondary);
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    line-height: 2;
+
+}
+
+
+/* DESCRIPTION */
+
+.room-description {
+
+    padding: 23px;
+
+    background: rgba(8, 17, 25, 0.85);
+
+    border-left: 2px solid var(--cyan);
+
+    margin-bottom: 35px;
+
+}
+
+.room-description h3 {
+
+    font-family: monospace;
+
+    color: var(--cyan);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+
+}
+
+.room-description p {
+
+    font-size: 13px;
+
+    line-height: 2;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* INVESTIGATION */
+
+.investigation-section {
+
+    margin-top: 30px;
+
+}
+
+.section-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+
+}
+
+.section-heading h2 {
+
+    font-family: monospace;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+}
+
+.section-heading span {
+
+    color: var(--cyan);
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+}
+
+
+/* OBJECT GRID */
+
+.object-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+}
+
+.object-card {
+
+    position: relative;
+
+    text-align: left;
+
+    padding: 25px;
+
+    background: rgba(8, 17, 25, 0.9);
+
+    border: 1px solid rgba(0, 229, 255, 0.16);
+
+    color: var(--text-primary);
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.object-card:hover {
+
+    border-color: var(--cyan);
+
+    background: rgba(0, 229, 255, 0.045);
+
+    transform: translateY(-3px);
+
+}
+
+.object-icon {
+
+    display: block;
+
+    font-size: 30px;
+
+    color: var(--cyan);
+
+    margin-bottom: 18px;
+
+}
+
+.object-card h3 {
+
+    font-family: monospace;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+
+}
+
+.object-card p {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+.inspect-label {
+
+    display: block;
+
+    margin-top: 20px;
+
+    color: var(--cyan);
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+.found-label {
+
+    display: none;
+
+    margin-top: 20px;
+
+    color: #27e58a;
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+}
+
+.object-card.found {
+
+    border-color: #27e58a;
+
+    background: rgba(39, 229, 138, 0.035);
+
+}
+
+.object-card.found .inspect-label {
+
+    display: none;
+
+}
+
+.object-card.found .found-label {
+
+    display: block;
+
+}
+
+
+/* EVIDENCE */
+
+.evidence-panel {
+
+    margin-top: 30px;
+
+    padding: 25px;
+
+    background: rgba(8, 17, 25, 0.9);
+
+    border: 1px solid rgba(0, 229, 255, 0.2);
+
+}
+
+.evidence-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--border);
+
+    color: var(--cyan);
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+}
+
+.empty-evidence {
+
+    padding: 25px 0;
+
+    text-align: center;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+.evidence-item {
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+
+}
+
+.evidence-item h4 {
+
+    color: var(--cyan);
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    margin-bottom: 8px;
+
+}
+
+.evidence-item p {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* INTERACTION */
+
+.interaction-panel {
+
+    margin-top: 20px;
+
+    padding: 20px;
+
+    background: rgba(0, 229, 255, 0.035);
+
+    border-left: 2px solid var(--cyan);
+
+}
+
+.interaction-label {
+
+    color: var(--cyan);
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+.interaction-panel p {
+
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* BUTTON */
+
+#nextButton {
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 19px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    background: var(--cyan);
+
+    border: 1px solid var(--cyan);
+
+    color: #03080c;
+
+    font-family: monospace;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+#nextButton:hover:not(:disabled) {
+
+    background: transparent;
+
+    color: var(--cyan);
+
+}
+
+#nextButton:disabled {
+
+    opacity: 0.35;
+
+    cursor: not-allowed;
+
+}
+
+.bottom-note {
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: var(--text-secondary);
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* FOOTER */
+
+.room-footer {
+
+    position: absolute;
+
+    bottom: 25px;
+
+    left: 45px;
+    right: 45px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #607985;
+
+    font-family: monospace;
+
+    font-size: 9px;
+
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+
+    .room-screen {
+
+        padding: 100px 18px 80px;
+
+    }
+
+    .room-header {
+
+        left: 20px;
+        right: 20px;
+
+        font-size: 9px;
+
+    }
+
+    .room-number {
+
+        display: none;
+
+    }
+
+    .object-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .room-topline {
+
+        font-size: 8px;
+
+    }
+
+    .room-footer {
+
+        left: 20px;
+        right: 20px;
+
+    }
+
+}

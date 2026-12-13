@@ -729,3 +729,27 @@
     }
 
 }
+.mission-guide {
+    margin-top: 25px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    background: rgba(0, 220, 255, 0.03);
+}
+
+.mission-guide h3 {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.mission-guide p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.mission-guide code {
+    color: var(--cyan);
+    font-weight: bold;
+}
