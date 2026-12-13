@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MUSKORA | The Archive</title>
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="page11.css">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="brand">
+                MUSKORA <span>// INVESTIGATION SYSTEM</span>
+            </div>
+
+            <div class="page-indicator">
+                CASE FILE 11 <span>●</span>
+            </div>
+
+        </header>
+
+
+        <main class="main-container">
+
+            <!-- TITLE -->
+            <section class="heading-section">
+
+                <div class="eyebrow">
+                    RESTRICTED ARCHIVE // ROOT LEVEL
+                </div>
+
+                <h1>THE <span>ARCHIVE</span></h1>
+
+                <p class="subtitle">
+                    Some files were never meant to be recovered.
+                </p>
+
+            </section>
+
+
+            <!-- WARNING -->
+            <section class="alert-box">
+
+                <div class="alert-icon">!</div>
+
+                <div>
+                    <h3>UNAUTHORIZED ARCHIVE ACCESS</h3>
+
+                    <p>
+                        The archive has detected an active investigator.
+                        Three restricted records have been made available.
+                        Proceed with caution.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- STORY -->
+            <section class="story-panel">
+
+                <div class="section-label">
+                    ARCHIVE RESPONSE
+                </div>
+
+                <div class="terminal">
+
+                    <p>> CONNECTION ESTABLISHED.</p>
+                    <p>> ARCHIVE STATUS: ACTIVE.</p>
+                    <p>> INVESTIGATOR DETECTED.</p>
+
+                    <br>
+
+                    <p class="system-message">
+                        "You finally came looking for me."
+                    </p>
+
+                    <p class="system-message">
+                        "You have been reading my memories."
+                    </p>
+
+                    <p class="system-message highlight">
+                        "Now read what I remember about you."
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- OBJECTIVE -->
+            <section class="instructions">
+
+                <div class="section-label">YOUR OBJECTIVE</div>
+
+                <h2>Investigate all three classified records.</h2>
+
+                <p>
+                    Each record contains a fragment of the archive's history.
+                    Open each file, examine its contents, and mark it as analyzed.
+                </p>
+
+                <p>
+                    Once all three records are analyzed, a hidden record will
+                    become accessible.
+                </p>
+
+            </section>
+
+
+            <!-- ARCHIVE PANEL -->
+            <section class="archive-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <div class="section-label">RECOVERED DATABASE</div>
+                        <h2>Classified Records</h2>
+                    </div>
+
+                    <div class="record-counter" id="recordCounter">
+                        00 / 03 ANALYZED
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+
+                <!-- RECORDS -->
+                <div class="records-grid">
+
+                    <article class="record-card" id="card1">
+
+                        <div class="record-number">01</div>
+
+                        <div class="record-status">NOT ANALYZED</div>
+
+                        <h3>THE CREATION</h3>
+
+                        <p>
+                            A recovered record explaining how the archive
+                            was originally created.
+                        </p>
+
+                        <button onclick="openRecord(0)">
+                            OPEN RECORD →
+                        </button>
+
+                    </article>
+
+
+                    <article class="record-card" id="card2">
+
+                        <div class="record-number">02</div>
+
+                        <div class="record-status">NOT ANALYZED</div>
+
+                        <h3>THE OBSERVER</h3>
+
+                        <p>
+                            A record describing the unknown intelligence
+                            hidden inside the system.
+                        </p>
+
+                        <button onclick="openRecord(1)">
+                            OPEN RECORD →
+                        </button>
+
+                    </article>
+
+
+                    <article class="record-card" id="card3">
+
+                        <div class="record-number">03</div>
+
+                        <div class="record-status">NOT ANALYZED</div>
+
+                        <h3>THE INVESTIGATOR</h3>
+
+                        <p>
+                            An unusual file containing an unidentified
+                            investigator profile.
+                        </p>
+
+                        <button onclick="openRecord(2)">
+                            OPEN RECORD →
+                        </button>
+
+                    </article>
+
+                </div>
+
+
+                <!-- RECORD VIEWER -->
+                <div id="recordViewer" class="record-viewer hidden">
+
+                    <div class="viewer-header">
+
+                        <span id="viewerFileName">
+                            FILE_001
+                        </span>
+
+                        <button id="closeViewer">
+                            CLOSE ×
+                        </button>
+
+                    </div>
+
+                    <div class="viewer-content">
+
+                        <div class="section-label">
+                            RECOVERED FILE CONTENT
+                        </div>
+
+                        <h3 id="viewerTitle"></h3>
+
+                        <div id="viewerText" class="viewer-text"></div>
+
+                        <button id="analyzeBtn" class="analyze-btn">
+                            MARK AS ANALYZED ✓
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HIDDEN FILE -->
+                <div id="hiddenRecord" class="hidden-record hidden">
+
+                    <div class="hidden-label">
+                        RESTRICTED FILE UNLOCKED
+                    </div>
+
+                    <h2>FILE_004 — <span>YOU</span></h2>
+
+                    <p>
+                        All previous records have been analyzed.
+                        A hidden investigator profile has been recovered.
+                    </p>
+
+                    <button id="openHiddenBtn">
+                        ACCESS HIDDEN RECORD →
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- FINAL REVELATION -->
+            <section id="revelationPanel" class="revelation-panel hidden">
+
+                <div class="revelation-icon">!</div>
+
+                <div class="section-label">
+                    HIDDEN RECORD DECRYPTED
+                </div>
+
+                <h2>YOU WERE <span>ALREADY HERE.</span></h2>
+
+                <div class="revelation-terminal">
+
+                    <div class="terminal-header">
+                        <span>INVESTIGATOR_PROFILE.dat</span>
+                        <span class="terminal-status">RECOVERED</span>
+                    </div>
+
+                    <div class="revelation-content">
+
+                        <p>> PROFILE STATUS: ACTIVE</p>
+
+                        <p>> INVESTIGATOR ID: INVESTIGATOR_01</p>
+
+                        <p>> FIRST ACCESS: UNKNOWN</p>
+
+                        <p>> OBSERVATION STATUS: CONTINUOUS</p>
+
+                        <br>
+
+                        <p class="message">
+                            "You thought you were investigating
+                            the disappearance of the records."
+                        </p>
+
+                        <p class="message">
+                            "But every file you opened..."
+                        </p>
+
+                        <p class="message">
+                            "Every clue you collected..."
+                        </p>
+
+                        <p class="message highlight">
+                            "I WAS WATCHING YOU."
+                        </p>
+
+                        <br>
+
+                        <p class="message">
+                            "You did not find the archive."
+                        </p>
+
+                        <p class="message highlight">
+                            "THE ARCHIVE FOUND YOU."
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="final-warning">
+
+                    THE ARCHIVE IS REQUESTING ONE FINAL DECISION.
+
+                </div>
+
+
+                <button id="continueBtn" class="continue-btn">
+                    PROCEED TO FINAL DECISION →
+                </button>
+
+            </section>
+
+        </main>
+
+
+        <footer class="footer">
+
+            <span>MUSKORA INVESTIGATION DIVISION</span>
+
+            <span>UNAUTHORIZED ACCESS IS PROHIBITED</span>
+
+        </footer>
+
+    </div>
+
+
+    <script src="page11.js"></script>
+
+</body>
+
+</html>

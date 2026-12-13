@@ -1,0 +1,580 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #070b10;
+    color: #e6edf3;
+    font-family: "Courier New", monospace;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    padding: 25px 7%;
+}
+
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #1c303a;
+}
+
+.brand {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: #71838c;
+    font-size: 10px;
+}
+
+.page-indicator {
+    color: #84949e;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.page-indicator span {
+    color: #00e6b8;
+}
+
+
+/* MAIN */
+
+.main-container {
+    max-width: 900px;
+    margin: 65px auto;
+}
+
+.heading-section {
+    margin-bottom: 35px;
+}
+
+.eyebrow,
+.section-label {
+    color: #00d9c0;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.heading-section h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.heading-section h1 span {
+    color: #00d9c0;
+}
+
+.subtitle {
+    color: #82919b;
+    font-size: 14px;
+}
+
+
+/* ALERT */
+
+.alert-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+
+    background: rgba(255, 59, 59, 0.06);
+    border: 1px solid rgba(255, 70, 70, 0.3);
+
+    margin-bottom: 35px;
+}
+
+.alert-icon {
+    min-width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    background: #ff4545;
+    color: white;
+
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.alert-box h3 {
+    color: #ff6969;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.alert-box p {
+    color: #a9b5bc;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* STORY */
+
+.story-panel {
+    padding: 25px;
+    background: #0b1219;
+    border: 1px solid #263b45;
+    margin-bottom: 35px;
+}
+
+.terminal {
+    padding: 22px;
+    background: #070d12;
+    border-left: 2px solid #00d9c0;
+
+    color: #81949e;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.system-message {
+    color: #bdcbd2;
+    margin-top: 8px;
+}
+
+.highlight {
+    color: #00dfc0 !important;
+    font-weight: bold;
+}
+
+
+/* INSTRUCTIONS */
+
+.instructions {
+    margin-bottom: 30px;
+}
+
+.instructions h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.instructions p {
+    color: #84949e;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 8px;
+}
+
+
+/* ARCHIVE */
+
+.archive-panel {
+    padding: 28px;
+    background: #0b1219;
+    border: 1px solid #25404b;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.panel-header h2 {
+    font-size: 19px;
+}
+
+.record-counter {
+    color: #00d9c0;
+    font-size: 11px;
+}
+
+.progress-track {
+    height: 4px;
+    background: #1a2b34;
+    margin: 25px 0 30px;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #00d9c0;
+    transition: width 0.4s;
+}
+
+
+/* RECORD GRID */
+
+.records-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.record-card {
+    position: relative;
+    padding: 22px 17px;
+
+    background: #0e1b24;
+    border: 1px solid #263b45;
+
+    transition: 0.25s;
+}
+
+.record-card:hover {
+    border-color: #00d9c0;
+    transform: translateY(-4px);
+}
+
+.record-number {
+    color: #00d9c0;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.record-status {
+    color: #ffb86c;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+.record-card.analyzed .record-status {
+    color: #00d9a6;
+}
+
+.record-card h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.record-card p {
+    min-height: 65px;
+    color: #81939d;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.record-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+
+    background: transparent;
+    border: 1px solid #26756c;
+    color: #00d9c0;
+
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.record-card button:hover {
+    background: #12312f;
+}
+
+
+/* VIEWER */
+
+.record-viewer {
+    margin-top: 30px;
+    background: #070d12;
+    border: 1px solid #287b70;
+}
+
+.viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 20px;
+
+    border-bottom: 1px solid #263b45;
+
+    color: #00d9c0;
+    font-size: 11px;
+}
+
+.viewer-header button {
+    background: transparent;
+    border: none;
+    color: #ff6868;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.viewer-content {
+    padding: 25px;
+}
+
+.viewer-content h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.viewer-text {
+    padding: 20px;
+
+    background: #0c171f;
+    border-left: 2px solid #00d9c0;
+
+    color: #b3c2ca;
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.viewer-text p {
+    margin-bottom: 8px;
+}
+
+.analyze-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+
+    background: #00d9c0;
+    border: none;
+
+    color: #071014;
+
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+.analyze-btn:hover {
+    background: #00ffdc;
+}
+
+
+/* HIDDEN FILE */
+
+.hidden-record {
+    margin-top: 30px;
+    padding: 25px;
+
+    background: rgba(255, 75, 75, 0.05);
+    border: 1px dashed #a84b4b;
+}
+
+.hidden-label {
+    color: #ff6969;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hidden-record h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.hidden-record h2 span {
+    color: #00d9c0;
+}
+
+.hidden-record p {
+    color: #84949e;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.hidden-record button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+
+    background: transparent;
+    border: 1px solid #ff6969;
+
+    color: #ff6969;
+
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+.hidden-record button:hover {
+    background: rgba(255, 75, 75, 0.1);
+}
+
+
+/* REVELATION */
+
+.revelation-panel {
+    margin-top: 35px;
+    padding: 35px 25px;
+
+    background: #0b171d;
+    border: 1px solid #00a88d;
+
+    text-align: center;
+}
+
+.revelation-icon {
+    width: 60px;
+    height: 60px;
+
+    display: grid;
+    place-items: center;
+
+    margin: 0 auto 25px;
+
+    border: 1px solid #ff6868;
+    color: #ff6868;
+    font-size: 28px;
+}
+
+.revelation-panel h2 {
+    font-size: 28px;
+    margin: 15px 0 25px;
+}
+
+.revelation-panel h2 span {
+    color: #00d9a6;
+}
+
+.revelation-terminal {
+    text-align: left;
+    background: #070d12;
+    border: 1px solid #2b414b;
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+
+    border-bottom: 1px solid #263b45;
+
+    color: #81939d;
+    font-size: 10px;
+}
+
+.terminal-status {
+    color: #00d9a6;
+}
+
+.revelation-content {
+    padding: 22px;
+
+    color: #82949e;
+    font-size: 12px;
+    line-height: 2.2;
+}
+
+.revelation-content .message {
+    color: #bdcbd2;
+    margin-top: 8px;
+}
+
+.revelation-content .highlight {
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.final-warning {
+    margin: 25px 0;
+    color: #ff6868;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.continue-btn {
+    width: 100%;
+    padding: 17px;
+
+    background: #00d9c0;
+    border: none;
+
+    color: #071014;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+}
+
+.continue-btn:hover {
+    background: #00ffdc;
+}
+
+
+/* UTILITIES */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid #1c303a;
+    padding-top: 20px;
+
+    color: #566872;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+
+    .page-wrapper {
+        padding: 20px 5%;
+    }
+
+    .main-container {
+        margin: 40px auto;
+    }
+
+    .brand span {
+        display: none;
+    }
+
+    .records-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .record-card p {
+        min-height: auto;
+    }
+
+    .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .archive-panel {
+        padding: 18px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}

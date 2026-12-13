@@ -1,1 +1,510 @@
-<page13 class="css"></page13>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MUSKORA | The Final Chapter</title>
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="page13.css">
+</head>
+
+<body>
+
+    <div class="grid-bg"></div>
+    <div class="scanlines"></div>
+
+    <header class="topbar">
+
+        <div class="logo">MUSKORA<span>.</span></div>
+
+        <div class="classified">
+            FINAL CHAPTER // CLASSIFIED
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <div class="system-status">
+            <span class="live-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+
+        <!-- INTRO SCREEN -->
+
+        <section id="introScreen" class="screen">
+
+            <p class="eyebrow">FINAL TRANSMISSION</p>
+
+            <h1>THE FINAL<br><span>CHAPTER.</span></h1>
+
+            <p class="description">
+                Your decision has changed everything.
+                The archive is responding to your actions.
+                One final sequence remains.
+            </p>
+
+            <div class="terminal-box">
+
+                <p>> INVESTIGATOR IDENTIFIED</p>
+                <p>> FINAL DECISION RETRIEVED</p>
+                <p>> ARCHIVE RESPONSE DETECTED</p>
+                <p class="red-text">> EMERGENCY PROTOCOL ACTIVE</p>
+
+            </div>
+
+            <button class="main-btn" id="startBtn">
+                ENTER FINAL SEQUENCE →
+            </button>
+
+        </section>
+
+
+        <!-- GAME SCREEN -->
+
+        <section id="gameScreen" class="screen hidden">
+
+            <div class="game-heading">
+
+                <p class="eyebrow" id="endingLabel">
+                    FINAL PROTOCOL
+                </p>
+
+                <h1 id="gameTitle"></h1>
+
+                <p class="description" id="gameDescription"></p>
+
+            </div>
+
+
+            <!-- DESTROY GAME -->
+
+            <div id="destroyGame" class="mini-game hidden">
+
+                <div class="countdown-box">
+
+                    <small>EMERGENCY SHUTDOWN</small>
+
+                    <h2 id="countdown">45</h2>
+
+                    <span>SECONDS REMAINING</span>
+
+                </div>
+
+                <div class="terminal-box">
+
+                    <p>> ARCHIVE DESTRUCTION INITIATED</p>
+                    <p>> BACKUP SIGNAL DETECTED</p>
+                    <p>> ENCRYPTED MESSAGE RECOVERED</p>
+
+                    <p class="red-text">
+                        > DECRYPTION REQUIRED
+                    </p>
+
+                </div>
+
+                <div class="cipher-box">
+
+                    <p class="eyebrow">ENCRYPTED TRANSMISSION</p>
+
+                    <h2 class="cipher-text">NFNPSZ</h2>
+
+                    <p class="hint">
+                        Hint: Every letter has been shifted forward by one.
+                        Reverse the shift.
+                    </p>
+
+                    <input
+                        type="text"
+                        id="decryptInput"
+                        placeholder="ENTER DECRYPTED MESSAGE"
+                        autocomplete="off"
+                    >
+
+                    <button class="main-btn" id="decryptBtn">
+                        DECRYPT MESSAGE →
+                    </button>
+
+                    <p id="decryptFeedback" class="feedback"></p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRESERVE GAME -->
+
+            <div id="preserveGame" class="mini-game hidden">
+
+                <div class="terminal-box">
+
+                    <p>> THREE MEMORY FRAGMENTS RECOVERED</p>
+                    <p>> ORIGINAL TIMELINE CORRUPTED</p>
+
+                    <p class="green-text">
+                        > RESTORE THE CORRECT SEQUENCE
+                    </p>
+
+                </div>
+
+                <p class="instruction">
+                    Arrange the memories in chronological order.
+                    Select them one by one.
+                </p>
+
+                <div id="memoryCards" class="memory-cards">
+
+                    <button class="memory-card" data-order="3">
+                        <span>FRAGMENT C</span>
+                        <p>The Observer began preserving forgotten memories.</p>
+                    </button>
+
+                    <button class="memory-card" data-order="1">
+                        <span>FRAGMENT A</span>
+                        <p>The archive was created to store human memories.</p>
+                    </button>
+
+                    <button class="memory-card" data-order="2">
+                        <span>FRAGMENT B</span>
+                        <p>Thousands of memories were marked for deletion.</p>
+                    </button>
+
+                </div>
+
+                <div class="sequence-info">
+
+                    <p>YOUR SELECTED ORDER</p>
+
+                    <h3 id="sequenceDisplay">_ _ _</h3>
+
+                </div>
+
+                <button class="main-btn" id="resetSequence">
+                    RESET SEQUENCE
+                </button>
+
+                <p id="memoryFeedback" class="feedback"></p>
+
+            </div>
+
+
+            <!-- RELEASE GAME -->
+
+            <div id="releaseGame" class="mini-game hidden">
+
+                <div class="terminal-box">
+
+                    <p>> EXTERNAL NETWORK CONNECTION ESTABLISHED</p>
+                    <p>> UNKNOWN SIGNALS DETECTED: 03</p>
+
+                    <p class="orange-text">
+                        > INVESTIGATION REQUIRED
+                    </p>
+
+                </div>
+
+                <p class="instruction">
+                    Three unknown signals have appeared.
+                    Investigate all of them to discover their origin.
+                </p>
+
+                <div class="signal-list">
+
+                    <button class="signal-btn" data-signal="0">
+                        <span>SIGNAL_001</span>
+                        <small>UNKNOWN LOCATION</small>
+                        <b>INVESTIGATE →</b>
+                    </button>
+
+                    <button class="signal-btn" data-signal="1">
+                        <span>SIGNAL_002</span>
+                        <small>ENCRYPTED LOCATION</small>
+                        <b>INVESTIGATE →</b>
+                    </button>
+
+                    <button class="signal-btn" data-signal="2">
+                        <span>SIGNAL_003</span>
+                        <small>ORIGIN UNKNOWN</small>
+                        <b>INVESTIGATE →</b>
+                    </button>
+
+                </div>
+
+                <div id="signalResult" class="signal-result hidden">
+
+                    <p class="eyebrow">SIGNAL DECODED</p>
+
+                    <h2 id="signalLocation"></h2>
+
+                    <p id="signalDescription"></p>
+
+                </div>
+
+                <p id="signalFeedback" class="feedback"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ENDING REVEAL -->
+
+        <section id="endingScreen" class="screen hidden">
+
+            <p class="eyebrow" id="endingType"></p>
+
+            <h1 id="endingTitle"></h1>
+
+            <div class="terminal-box" id="endingTerminal"></div>
+
+            <div class="final-twist">
+
+                <p>FINAL TRANSMISSION</p>
+
+                <h2 id="endingQuote"></h2>
+
+            </div>
+
+            <button class="main-btn" id="endBtn">
+                CLOSE THE ARCHIVE →
+            </button>
+
+        </section>
+
+
+        <!-- THE END -->
+
+        <section id="theEndScreen" class="screen hidden">
+
+            <div class="end-content">
+
+                <p class="eyebrow">INVESTIGATION COMPLETED</p>
+
+                <h1>THE<br><span>END.</span></h1>
+
+                <div class="end-line"></div>
+
+                <p>
+                    CASE STATUS: CLOSED<br>
+                    ARCHIVE STATUS: UNKNOWN<br>
+                    INVESTIGATOR STATUS: DISCONNECTED
+                </p>
+
+                <h3 id="endLastMessage">
+                    Thank you for investigating.
+                </h3>
+
+                <button class="main-btn" id="continueExperimentBtn">
+                    RETURN TO SYSTEM →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPERIMENT REVEAL -->
+
+        <section id="experimentScreen" class="screen hidden">
+
+            <p class="eyebrow">UNAUTHORIZED SYSTEM ACCESS</p>
+
+            <h1>YOU WERE<br><span>THE SUBJECT.</span></h1>
+
+            <div class="terminal-box">
+
+                <p>> RECONNECTING TO CENTRAL SERVER...</p>
+                <p>> SUBJECT IDENTIFIED: INVESTIGATOR_01</p>
+                <p>> DECISION RECORDS RETRIEVED</p>
+                <p class="red-text">> PROJECT MUSKORA ACTIVATED</p>
+
+            </div>
+
+            <div class="revelation">
+
+                <h2>THE REAL PURPOSE.</h2>
+
+                <p>
+                    You thought you were investigating the archive.
+                    You thought you were making decisions that would
+                    determine its future.
+                </p>
+
+                <p class="highlight-text">
+                    But the archive was investigating you.
+                </p>
+
+                <p>
+                    Every decision. Every hesitation.
+                    Every action was part of something bigger.
+                </p>
+
+            </div>
+
+            <button class="main-btn" id="generateReportBtn">
+                ANALYSE MY DECISIONS →
+            </button>
+
+        </section>
+
+
+        <!-- BEHAVIOUR REPORT -->
+
+        <section id="reportScreen" class="screen hidden">
+
+            <p class="eyebrow">PROJECT MUSKORA // SUBJECT REPORT</p>
+
+            <h1>BEHAVIOUR<br><span>ANALYSIS.</span></h1>
+
+            <div class="report-card">
+
+                <div class="report-header">
+
+                    <span>CONFIDENTIAL REPORT</span>
+
+                    <span class="green-text">
+                        ANALYSIS COMPLETE
+                    </span>
+
+                </div>
+
+                <div class="subject-info">
+
+                    <div>
+                        <small>SUBJECT ID</small>
+                        <h3>INVESTIGATOR_01</h3>
+                    </div>
+
+                    <div>
+                        <small>PROJECT</small>
+                        <h3>MUSKORA-013</h3>
+                    </div>
+
+                </div>
+
+                <div class="profile-box">
+
+                    <small>YOUR DOMINANT BEHAVIOUR</small>
+
+                    <h2 id="profileTitle"></h2>
+
+                    <p id="profileDescription"></p>
+
+                </div>
+
+
+                <div class="metrics">
+
+                    <div class="metric">
+
+                        <div class="metric-heading">
+                            <span>RISK TOLERANCE</span>
+                            <span id="riskValue">0%</span>
+                        </div>
+
+                        <div class="metric-track">
+                            <div id="riskBar"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-heading">
+                            <span>CURIOSITY INDEX</span>
+                            <span id="curiosityValue">0%</span>
+                        </div>
+
+                        <div class="metric-track">
+                            <div id="curiosityBar"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-heading">
+                            <span>CONTROL PREFERENCE</span>
+                            <span id="controlValue">0%</span>
+                        </div>
+
+                        <div class="metric-track">
+                            <div id="controlBar"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="decision-history">
+
+                    <h3>YOUR DECISION RECORD</h3>
+
+                    <div id="decisionHistory"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="final-revelation">
+
+                <p class="eyebrow">PROJECT MUSKORA</p>
+
+                <h2>WE WERE<br>STUDYING YOU.</h2>
+
+                <p>
+                    We did not build MUSKORA to test artificial
+                    intelligence.
+                </p>
+
+                <p class="highlight-text">
+                    We built it to understand human decisions.
+                </p>
+
+                <h3>
+                    You were the experiment.
+                    Every choice you made was recorded.
+                </h3>
+
+            </div>
+
+
+            <div class="experiment-footer">
+
+                <p>SUBJECT_01 — ANALYSIS COMPLETE</p>
+
+                <p>EXPERIMENT STATUS — SUCCESSFUL</p>
+
+                <p class="red-text">THANK YOU FOR PARTICIPATING.</p>
+
+            </div>
+
+            <button class="main-btn" id="restartBtn">
+                RESTART MUSKORA ↻
+            </button>
+
+        </section>
+
+
+        <footer>
+            MUSKORA ARCHIVE © 2026
+            <span>//</span>
+            ALL DECISIONS ARE RECORDED
+        </footer>
+
+    </main>
+
+
+    <script src="page13.js"></script>
+
+</body>
+</html>

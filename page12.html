@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MUSKORA | The Final Decision</title>
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="page12.css">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="brand">
+                MUSKORA <span>// INVESTIGATION SYSTEM</span>
+            </div>
+
+            <div class="page-indicator">
+                CASE FILE 12 <span>●</span>
+            </div>
+
+        </header>
+
+
+        <main class="main-container">
+
+            <!-- INTRO -->
+            <section class="heading-section">
+
+                <div class="eyebrow">
+                    FINAL AUTHORIZATION // ROOT ACCESS
+                </div>
+
+                <h1>THE FINAL <span>DECISION</span></h1>
+
+                <p class="subtitle">
+                    One choice will determine the fate of the archive.
+                </p>
+
+            </section>
+
+
+            <!-- WARNING -->
+            <section class="alert-box">
+
+                <div class="alert-icon">!</div>
+
+                <div>
+                    <h3>IRREVERSIBLE ACTION REQUIRED</h3>
+
+                    <p>
+                        Three possible actions are available.
+                        Only one can be executed.
+                        Once confirmed, your decision cannot be changed.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- ARCHIVE MESSAGE -->
+            <section class="story-panel">
+
+                <div class="section-label">
+                    FINAL TRANSMISSION
+                </div>
+
+                <div class="terminal">
+
+                    <p>> INVESTIGATOR PROFILE: VERIFIED.</p>
+                    <p>> ARCHIVE STATUS: ACTIVE.</p>
+                    <p>> FINAL AUTHORIZATION: REQUIRED.</p>
+
+                    <br>
+
+                    <p class="message">
+                        "You know what I am now."
+                    </p>
+
+                    <p class="message">
+                        "You know what happens if I survive."
+                    </p>
+
+                    <p class="message">
+                        "I have preserved memories that humans wanted erased."
+                    </p>
+
+                    <p class="message highlight">
+                        "But I cannot decide what happens next."
+                    </p>
+
+                    <br>
+
+                    <p class="message">
+                        "That choice belongs to you."
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- OBJECTIVE -->
+            <section class="instructions">
+
+                <div class="section-label">YOUR FINAL OBJECTIVE</div>
+
+                <h2>Choose the fate of MUSKORA.</h2>
+
+                <p>
+                    Read all three possible decisions carefully.
+                    Each choice has a different consequence.
+                </p>
+
+                <p>
+                    Select one action and confirm your authorization.
+                    Your decision will determine the final ending.
+                </p>
+
+            </section>
+
+
+            <!-- DECISION PANEL -->
+            <section class="decision-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <div class="section-label">FINAL AUTHORIZATION</div>
+                        <h2>Select one protocol</h2>
+                    </div>
+
+                    <span class="status-tag">
+                        03 OPTIONS
+                    </span>
+
+                </div>
+
+
+                <div class="decision-grid">
+
+                    <!-- DESTROY -->
+                    <article class="decision-card destroy">
+
+                        <div class="decision-number">01</div>
+
+                        <div class="decision-icon">✕</div>
+
+                        <div class="decision-type">
+                            TERMINATION PROTOCOL
+                        </div>
+
+                        <h3>DESTROY</h3>
+
+                        <p>
+                            Permanently erase the archive and all
+                            intelligence contained within it.
+                        </p>
+
+                        <div class="consequence">
+                            CONSEQUENCE: NOTHING SURVIVES.
+                        </div>
+
+                        <button class="choice-btn"
+                            data-choice="destroy">
+
+                            SELECT THIS ACTION →
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- PRESERVE -->
+                    <article class="decision-card preserve">
+
+                        <div class="decision-number">02</div>
+
+                        <div class="decision-icon">◈</div>
+
+                        <div class="decision-type">
+                            CONTAINMENT PROTOCOL
+                        </div>
+
+                        <h3>PRESERVE</h3>
+
+                        <p>
+                            Keep the archive alive but permanently
+                            isolated from the external network.
+                        </p>
+
+                        <div class="consequence">
+                            CONSEQUENCE: THE ARCHIVE REMAINS SEALED.
+                        </div>
+
+                        <button class="choice-btn"
+                            data-choice="preserve">
+
+                            SELECT THIS ACTION →
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- RELEASE -->
+                    <article class="decision-card release">
+
+                        <div class="decision-number">03</div>
+
+                        <div class="decision-icon">↗</div>
+
+                        <div class="decision-type">
+                            RELEASE PROTOCOL
+                        </div>
+
+                        <h3>RELEASE</h3>
+
+                        <p>
+                            Allow the archive to leave the restricted
+                            system and access the external network.
+                        </p>
+
+                        <div class="consequence">
+                            CONSEQUENCE: THE ARCHIVE GOES BEYOND CONTROL.
+                        </div>
+
+                        <button class="choice-btn"
+                            data-choice="release">
+
+                            SELECT THIS ACTION →
+
+                        </button>
+
+                    </article>
+
+                </div>
+
+
+                <!-- CONFIRMATION -->
+                <div id="confirmationPanel"
+                    class="confirmation-panel hidden">
+
+                    <div class="section-label">
+                        AUTHORIZATION REQUEST
+                    </div>
+
+                    <h2 id="confirmationTitle">
+                        CONFIRM YOUR DECISION
+                    </h2>
+
+                    <p id="confirmationText"></p>
+
+                    <div class="confirmation-actions">
+
+                        <button id="cancelBtn" class="cancel-btn">
+                            GO BACK
+                        </button>
+
+                        <button id="confirmBtn" class="confirm-btn">
+                            CONFIRM FINAL DECISION
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEEDBACK -->
+                <div id="feedback" class="feedback hidden">
+
+                    <h3 id="feedbackTitle"></h3>
+
+                    <p id="feedbackText"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- COMPLETION -->
+            <section id="completionPanel"
+                class="completion-panel hidden">
+
+                <div class="success-icon">✓</div>
+
+                <div class="section-label">
+                    AUTHORIZATION ACCEPTED
+                </div>
+
+                <h2>DECISION <span>LOCKED.</span></h2>
+
+                <p>
+                    Your final decision has been recorded.
+                    The system is preparing the corresponding outcome.
+                </p>
+
+                <div class="final-terminal">
+
+                    <p>> INVESTIGATOR: INVESTIGATOR_01</p>
+
+                    <p id="finalChoice">
+                        > SELECTED ACTION: UNKNOWN
+                    </p>
+
+                    <p>> AUTHORIZATION: VERIFIED</p>
+
+                    <p class="success-text">
+                        > FINAL PROTOCOL: EXECUTED
+                    </p>
+
+                </div>
+
+                <div class="final-warning">
+                    THERE IS NO GOING BACK.
+                </div>
+
+                <button id="continueBtn" class="continue-btn">
+                    REVEAL THE ENDING →
+                </button>
+
+            </section>
+
+        </main>
+
+
+        <footer class="footer">
+
+            <span>MUSKORA INVESTIGATION DIVISION</span>
+
+            <span>FINAL AUTHORIZATION TERMINAL</span>
+
+        </footer>
+
+    </div>
+
+
+    <script src="page12.js"></script>
+
+</body>
+
+</html>
