@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MUSKORA | Core Containment</title>
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="page9.css">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="brand">
+                MUSKORA <span>// INVESTIGATION SYSTEM</span>
+            </div>
+
+            <div class="page-indicator">
+                CASE FILE 09 <span>●</span>
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-container">
+
+            <section class="heading-section">
+
+                <div class="eyebrow">
+                    CLASSIFIED ACCESS // LEVEL 09
+                </div>
+
+                <h1>CORE <span>CONTAINMENT</span></h1>
+
+                <p class="subtitle">
+                    The system is still active. Something is watching.
+                </p>
+
+            </section>
+
+
+            <!-- ALERT -->
+            <div class="alert-box">
+
+                <div class="alert-icon">!</div>
+
+                <div>
+                    <h3>CRITICAL SYSTEM WARNING</h3>
+
+                    <p>
+                        Unauthorized activity detected inside the CORE.
+                        System logs cannot be trusted.
+                        Manual containment is required.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- INSTRUCTIONS -->
+            <section class="instructions">
+
+                <div class="section-label">YOUR OBJECTIVE</div>
+
+                <h2>Contain the system without destroying the archive.</h2>
+
+                <p>
+                    You recovered the final transmission from OPERATOR_09.
+                    The operator warned you not to restart the system.
+                </p>
+
+                <p>
+                    Read the diagnostic report below and complete all
+                    three containment decisions in the correct order.
+                </p>
+
+            </section>
+
+
+            <!-- DIAGNOSTICS -->
+            <section class="diagnostic-panel">
+
+                <div class="panel-header">
+
+                    <span>CORE DIAGNOSTICS</span>
+
+                    <span class="live-status">
+                        ● LIVE
+                    </span>
+
+                </div>
+
+                <div class="diagnostic-content">
+
+                    <div class="diagnostic-row">
+                        <span>CORE STATUS</span>
+                        <span class="danger">ACTIVE</span>
+                    </div>
+
+                    <div class="diagnostic-row">
+                        <span>OBSERVER PROCESS</span>
+                        <span class="danger">RUNNING</span>
+                    </div>
+
+                    <div class="diagnostic-row">
+                        <span>EXTERNAL CONNECTION</span>
+                        <span class="danger">CONNECTED</span>
+                    </div>
+
+                    <div class="diagnostic-row">
+                        <span>ORIGINAL ARCHIVE</span>
+                        <span class="safe">RECOVERED</span>
+                    </div>
+
+                    <div class="diagnostic-row">
+                        <span>SYSTEM LOGS</span>
+                        <span class="danger">COMPROMISED</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GAME PANEL -->
+            <section class="game-panel">
+
+                <div class="game-top">
+
+                    <div>
+                        <div class="section-label">CONTAINMENT PROTOCOL</div>
+
+                        <h2 id="stageTitle">
+                            Decision 01 — Isolate the Observer
+                        </h2>
+                    </div>
+
+                    <div class="progress-counter">
+                        <span id="currentStep">01</span>
+                        <span class="muted">/ 03</span>
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+
+                <!-- QUESTION -->
+                <div class="question-box">
+
+                    <div class="question-label">
+                        SYSTEM REQUEST
+                    </div>
+
+                    <h3 id="question">
+                        An unknown process is monitoring every
+                        investigation activity. What should you do?
+                    </h3>
+
+                </div>
+
+
+                <!-- OPTIONS -->
+                <div class="options" id="options">
+
+                    <button class="option-btn" data-action="restart">
+                        <span class="option-number">01</span>
+
+                        <span class="option-text">
+                            Restart the CORE system
+                        </span>
+
+                        <span class="option-arrow">→</span>
+                    </button>
+
+
+                    <button class="option-btn" data-action="isolate">
+                        <span class="option-number">02</span>
+
+                        <span class="option-text">
+                            Isolate the Observer process
+                        </span>
+
+                        <span class="option-arrow">→</span>
+                    </button>
+
+
+                    <button class="option-btn" data-action="open">
+                        <span class="option-number">03</span>
+
+                        <span class="option-text">
+                            Open the CORE directly
+                        </span>
+
+                        <span class="option-arrow">→</span>
+                    </button>
+
+                </div>
+
+
+                <!-- FEEDBACK -->
+                <div id="feedback" class="feedback hidden">
+
+                    <div id="feedbackTitle"></div>
+
+                    <p id="feedbackText"></p>
+
+                </div>
+
+
+                <!-- NEXT -->
+                <button id="nextBtn" class="next-btn hidden">
+                    CONTINUE PROTOCOL →
+                </button>
+
+            </section>
+
+
+            <!-- FINAL MESSAGE -->
+            <section id="completionPanel" class="completion-panel hidden">
+
+                <div class="success-symbol">✓</div>
+
+                <div class="section-label">CONTAINMENT SUCCESSFUL</div>
+
+                <h2>THE CORE IS <span>SEALED.</span></h2>
+
+                <p>
+                    The Observer has been isolated.
+                    The external connection has been severed.
+                    The original archive remains intact.
+                </p>
+
+                <div class="final-terminal">
+
+                    <p>> OBSERVER PROCESS: ISOLATED</p>
+                    <p>> EXTERNAL UPLINK: DISCONNECTED</p>
+                    <p>> ORIGINAL ARCHIVE: PRESERVED</p>
+                    <p class="success-text">> CORE STATUS: SEALED</p>
+
+                </div>
+
+                <div class="final-warning">
+                    INCOMING TRANSMISSION DETECTED...
+                </div>
+
+                <button id="continueBtn" class="continue-btn">
+                    ACCESS NEXT FILE →
+                </button>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <span>MUSKORA INVESTIGATION DIVISION</span>
+
+            <span>UNAUTHORIZED ACCESS IS PROHIBITED</span>
+
+        </footer>
+
+    </div>
+
+
+    <script src="page9.js"></script>
+
+</body>
+</html>
