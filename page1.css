@@ -1,242 +1,469 @@
-/* =========================
-   FILE_0 - PAGE 1
-   ========================= */
+/* =================================
+   PAGE 01 - FILE_0 INTRO
+================================= */
 
 .file0-intro {
+
+    width: 100%;
     min-height: 100vh;
+
     position: relative;
 
-    background-color: #020607;
-
-    color: #00e5ff;
-    font-family: monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 85, 105, 0.15),
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            #05090e,
+            #09131c,
+            #030609
+        );
+
 }
 
 
-/* =========================
-   TOP SYSTEM LABEL
-   ========================= */
+/* BACKGROUND GRID */
 
-.system-label {
+.file0-intro::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 229, 255, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 229, 255, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 55px 55px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 95%
+    );
+
+    pointer-events: none;
+
+}
+
+
+/* SCAN LINE */
+
+.file0-intro::after {
+
+    content: "";
+
     position: absolute;
 
-    top: 22px;
-    left: 28px;
-    right: 28px;
+    width: 100%;
+    height: 2px;
+
+    top: 0;
+    left: 0;
+
+    background: rgba(0, 229, 255, 0.15);
+
+    box-shadow: 0 0 15px var(--cyan);
+
+    animation: scan 7s linear infinite;
+
+    pointer-events: none;
+
+}
+
+
+/* TOP SYSTEM LABEL */
+
+.system-label {
+
+    position: absolute;
+
+    top: 38px;
+    left: 55px;
+    right: 55px;
 
     display: flex;
     justify-content: space-between;
+
     align-items: center;
 
-    font-family: monospace;
-    font-size: 11px;
+    font-family: 'Share Tech Mono', monospace;
 
-    letter-spacing: 2px;
+    font-size: 12px;
 
-    color: #00e5ff;
+    letter-spacing: 3px;
 
-    z-index: 2;
+    color: var(--text-secondary);
+
+    z-index: 3;
+
+}
+
+.system-label span:first-child {
+
+    color: var(--cyan);
+
 }
 
 
-/* =========================
-   MAIN CONTENT
-   ========================= */
+/* MAIN CONTENT */
 
 .file0-content {
-    position: absolute;
 
-    top: 50%;
-    left: 50%;
+    position: relative;
 
-    transform: translate(-50%, -50%);
+    z-index: 2;
 
     text-align: center;
+
+    width: 90%;
+    max-width: 800px;
+
 }
 
 
-/* FILE NUMBER */
+/* SMALL FILE NUMBER */
 
 .file-number {
+
+    font-family: 'Share Tech Mono', monospace;
+
     font-size: 12px;
-    letter-spacing: 3px;
-    color: #555;
-    margin-bottom: 10px;
+
+    letter-spacing: 8px;
+
+    color: var(--red);
+
+    margin-bottom: 18px;
+
+    animation: fadeUp 1s ease both;
+
 }
 
 
 /* MAIN TITLE */
 
 .file0-content h1 {
-    font-size: 64px;
-    letter-spacing: 10px;
-    color: #00e5ff;
-    margin: 0;
+
+    font-size: clamp(75px, 12vw, 145px);
+
+    font-weight: 700;
+
+    letter-spacing: 12px;
+
+    color: var(--text-primary);
+
+    line-height: 1;
 
     text-shadow:
-        0 0 5px rgba(0, 229, 255, 0.8),
-        0 0 15px rgba(0, 229, 255, 0.4);
+        0 0 15px rgba(0, 229, 255, 0.15),
+        0 0 45px rgba(0, 229, 255, 0.12);
+
+    animation: titleReveal 1.3s ease both;
+
 }
+
+
+/* TITLE UNDERLINE */
+
+.file0-content h1::after {
+
+    content: "";
+
+    display: block;
+
+    width: 75px;
+    height: 2px;
+
+    margin: 25px auto;
+
+    background: var(--cyan);
+
+    box-shadow: 0 0 12px var(--cyan);
+
+}
+
 
 /* TAGLINE */
 
 .tagline {
-    margin-top: 20px;
 
-    font-size: 13px;
-    letter-spacing: 3px;
+    font-family: 'Share Tech Mono', monospace;
 
-    color: #aaa;
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    line-height: 2;
+
+    color: #8da5af;
+
+    margin-bottom: 48px;
+
+    animation: fadeUp 1.5s ease both;
+
 }
 
 
 /* START BUTTON */
 
 .start-button {
-    margin-top: 35px;
 
-    padding: 10px 28px;
+    position: relative;
 
-    background: transparent;
+    padding: 15px 55px;
 
-    border: 1px solid #00e5ff;
+    background: rgba(0, 229, 255, 0.04);
 
-    color: #00e5ff;
+    border: 1px solid var(--border);
 
-    font-family: monospace;
+    color: var(--cyan);
+
+    font-family: 'Share Tech Mono', monospace;
+
     font-size: 13px;
 
-    letter-spacing: 2px;
+    letter-spacing: 4px;
 
     cursor: pointer;
 
-    transition: 0.3s;
+    transition: all 0.35s ease;
+
+    animation: fadeUp 1.8s ease both;
+
 }
+
+
+/* BUTTON HOVER */
 
 .start-button:hover {
-    background-color: #00e5ff;
-    color: #020607;
+
+    background: var(--cyan);
+
+    color: #020609;
+
+    border-color: var(--cyan);
 
     box-shadow:
-        0 0 15px rgba(0, 229, 255, 0.6);
+        0 0 15px rgba(0, 229, 255, 0.4),
+        0 0 40px rgba(0, 229, 255, 0.15);
+
+    transform: translateY(-3px);
+
 }
 
 
-/* =========================
-   BOTTOM SYSTEM INFO
-   ========================= */
+/* BUTTON ACTIVE */
+
+.start-button:active {
+
+    transform: scale(0.96);
+
+}
+
+
+/* BOTTOM INFORMATION */
 
 .system-version {
+
     position: absolute;
 
-    bottom: 18px;
-    left: 20px;
-    right: 20px;
+    bottom: 38px;
+
+    left: 55px;
+    right: 55px;
 
     display: flex;
+
     justify-content: space-between;
 
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-family: 'Share Tech Mono', monospace;
 
-    color: #555;
-}
-.file0-intro {
-    min-height: 100vh;
-    position: relative;
+    font-size: 11px;
 
-    background-image: url("image/file0-bg.png");
-    background-size: cover;
-    background-position: center;
+    letter-spacing: 3px;
 
-    color: #00e5ff;
-    font-family: monospace;
+    color: var(--text-secondary);
 
-    overflow: hidden;
+    z-index: 3;
+
 }
 
-.file0-intro::before {
-    content: "";
-    position: absolute;
 
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-
-    background: rgba(0, 0, 0, 0.35);
-
-    z-index: 0;
-}
-.file0-intro::after {
-    content: "";
-
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-
-    border: 1px solid rgba(0, 229, 255, 0.35);
-
-    pointer-events: none;
-}
+/* HUD CORNERS */
 
 .hud-corner {
+
     position: absolute;
+
     width: 35px;
     height: 35px;
 
-    z-index: 2;
+    border-color: var(--cyan-dim);
 
-    border-color: #00e5ff;
     border-style: solid;
+
+    opacity: 0.65;
+
+    z-index: 3;
+
 }
 
-/* Top Left */
 .top-left {
-    top: 12px;
-    left: 12px;
 
-    border-width: 2px 0 0 2px;
+    top: 20px;
+    left: 20px;
+
+    border-width: 1px 0 0 1px;
+
 }
 
-/* Top Right */
 .top-right {
-    top: 12px;
-    right: 12px;
 
-    border-width: 2px 2px 0 0;
+    top: 20px;
+    right: 20px;
+
+    border-width: 1px 1px 0 0;
+
 }
 
-/* Bottom Left */
 .bottom-left {
-    bottom: 12px;
-    left: 12px;
 
-    border-width: 0 0 2px 2px;
+    bottom: 20px;
+    left: 20px;
+
+    border-width: 0 0 1px 1px;
+
 }
 
-/* Bottom Right */
 .bottom-right {
-    bottom: 12px;
-    right: 12px;
 
-    border-width: 0 2px 2px 0;
+    bottom: 20px;
+    right: 20px;
+
+    border-width: 0 1px 1px 0;
+
 }
 
-.system-label::after {
-    content: "";
 
-    position: absolute;
+/* ANIMATIONS */
 
-    top: 18px;
-    left: 0;
+@keyframes scan {
 
-    width: 120px;
-    height: 1px;
+    0% {
+        top: 0;
+        opacity: 0;
+    }
 
-    background-color: rgba(0, 229, 255, 0.35);
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+
+}
+
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes titleReveal {
+
+    from {
+        opacity: 0;
+        letter-spacing: 30px;
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        letter-spacing: 12px;
+        filter: blur(0);
+    }
+
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .system-label {
+
+        top: 35px;
+
+        left: 35px;
+        right: 35px;
+
+        font-size: 10px;
+
+    }
+
+    .system-version {
+
+        left: 35px;
+        right: 35px;
+
+        bottom: 35px;
+
+    }
+
+    .file0-content h1 {
+
+        font-size: 65px;
+
+        letter-spacing: 5px;
+
+    }
+
+    .tagline {
+
+        font-size: 10px;
+
+        letter-spacing: 2px;
+
+    }
+
+    .start-button {
+
+        padding: 13px 35px;
+
+    }
+
 }

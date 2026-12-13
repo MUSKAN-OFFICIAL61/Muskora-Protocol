@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FILE_0 - Archives</title>
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="page5.css">
+</head>
+
+<body>
+
+    <main class="archive-screen">
+
+        <header class="archive-header">
+            <span>FILE_0 SYSTEM</span>
+            <span>ARCHIVE // 02</span>
+        </header>
+
+        <section class="archive-content">
+
+            <p class="section-label">SYSTEM // ARCHIVED DATA</p>
+
+            <h1>FILE ARCHIVE</h1>
+
+            <p class="archive-description">
+                SOME RECORDS HAVE BEEN RESTRICTED.
+                ACCESS THE AVAILABLE FILES TO CONTINUE.
+            </p>
+
+            <div class="file-list">
+
+                <button class="file-card" id="file01">
+                    <span>FILE_001</span>
+                    <h2>THE FIRST RECORD</h2>
+                    <p>STATUS: AVAILABLE</p>
+                </button>
+
+                <button class="file-card locked">
+                    <span>FILE_002</span>
+                    <h2>UNKNOWN SUBJECT</h2>
+                    <p>STATUS: LOCKED</p>
+                </button>
+
+                <button class="file-card locked">
+                    <span>FILE_003</span>
+                    <h2>DELETED RECORD</h2>
+                    <p>STATUS: LOCKED</p>
+                </button>
+
+            </div>
+
+            <div class="file-viewer" id="fileViewer">
+                <p>SELECT A FILE TO VIEW ITS CONTENT.</p>
+            </div>
+
+            <button class="back-button" id="backButton">
+                &lt; BACK TO DASHBOARD
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="page5.js"></script>
+
+</body>
+</html>

@@ -1,4 +1,23 @@
+/* =================================
+   MUSKORA - GLOBAL STYLES
+================================= */
 
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-primary: #05090e;
+    --bg-secondary: #0a1119;
+
+    --cyan: #00e5ff;
+    --cyan-dim: #008da5;
+
+    --red: #ff3b4e;
+
+    --text-primary: #e8f4f7;
+    --text-secondary: #718894;
+
+    --border: rgba(0, 229, 255, 0.22);
+}
 
 * {
     margin: 0;
@@ -6,8 +25,30 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: #050505;
-    color: white;
-    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+
+    font-family: 'Space Grotesk', sans-serif;
+
+    overflow-x: hidden;
+}
+
+button {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: var(--cyan);
+    color: var(--bg-primary);
 }

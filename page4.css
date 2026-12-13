@@ -1,0 +1,81 @@
+.terminal-screen {
+    min-height: 100vh;
+    background: #020607;
+    color: #00e5ff;
+    font-family: monospace;
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 22px 30px;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.terminal-content {
+    width: 800px;
+    max-width: 90%;
+    margin: 80px auto;
+}
+
+.terminal-status {
+    color: #00ff88;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.terminal-content h1 {
+    margin-top: 25px;
+    font-size: 36px;
+    letter-spacing: 5px;
+}
+
+.terminal-message {
+    margin-top: 20px;
+    color: #777;
+    line-height: 1.8;
+    font-size: 12px;
+}
+
+.terminal-output {
+    margin-top: 45px;
+    min-height: 150px;
+    padding: 22px;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    color: #00ff88;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.command-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.command-box input {
+    flex: 1;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid #35555a;
+    color: #00e5ff;
+    font-family: monospace;
+    outline: none;
+}
+
+.command-box button {
+    padding: 13px 20px;
+    background: transparent;
+    border: 1px solid #00e5ff;
+    color: #00e5ff;
+    font-family: monospace;
+    cursor: pointer;
+}
+
+.command-box button:hover {
+    background: #00e5ff;
+    color: #020607;
+}
