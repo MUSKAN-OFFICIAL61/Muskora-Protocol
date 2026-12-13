@@ -4,14 +4,18 @@
 // =====================================
 
 
+// =====================================
 // CHECK PREVIOUS PAGE
+// =====================================
 
 if (sessionStorage.getItem("page8Unlocked") !== "true") {
     window.location.href = "page8.html";
 }
 
 
+// =====================================
 // GAME DATA
+// =====================================
 
 const stages = [
 
@@ -26,12 +30,10 @@ const stages = [
                 text: "Restart the CORE system",
                 action: "restart"
             },
-
             {
                 text: "Isolate the Observer process",
                 action: "isolate"
             },
-
             {
                 text: "Open the CORE directly",
                 action: "open"
@@ -59,12 +61,10 @@ const stages = [
                 text: "Restore the compromised system logs",
                 action: "restore"
             },
-
             {
                 text: "Sever the external uplink",
                 action: "disconnect"
             },
-
             {
                 text: "Broadcast the recovered archive",
                 action: "broadcast"
@@ -92,12 +92,10 @@ const stages = [
                 text: "Erase the original archive",
                 action: "erase"
             },
-
             {
                 text: "Seal the CORE and preserve the archive",
                 action: "seal"
             },
-
             {
                 text: "Restart the entire system",
                 action: "restart"
@@ -116,12 +114,16 @@ const stages = [
 ];
 
 
+// =====================================
 // VARIABLES
+// =====================================
 
 let currentStage = 0;
 
 
+// =====================================
 // ELEMENTS
+// =====================================
 
 const stageTitle = document.getElementById("stageTitle");
 
@@ -148,7 +150,45 @@ const completionPanel = document.getElementById("completionPanel");
 const continueBtn = document.getElementById("continueBtn");
 
 
+// =====================================
+// CHECK HTML ELEMENTS
+// =====================================
+
+if (
+    !stageTitle ||
+    !question ||
+    !optionsContainer ||
+    !currentStep ||
+    !progressBar ||
+    !feedback ||
+    !feedbackTitle ||
+    !feedbackText ||
+    !nextBtn ||
+    !gamePanel ||
+    !completionPanel ||
+    !continueBtn
+) {
+    console.error("MUSKORA ERROR: Required HTML elements are missing.");
+}
+
+
+// =====================================
+// UPDATE PROGRESS
+// =====================================
+
+function updateProgress() {
+
+    const percentage =
+        (currentStage / stages.length) * 100;
+
+    progressBar.style.width = `${percentage}%`;
+
+}
+
+
+// =====================================
 // LOAD STAGE
+// =====================================
 
 function loadStage() {
 
@@ -158,10 +198,10 @@ function loadStage() {
 
     question.textContent = stage.question;
 
-    currentStep.textContent = `0${currentStage + 1}`;
+    currentStep.textContent =
+        `0${currentStage + 1}`;
 
-    progressBar.style.width =
-        `${(currentStage / stages.length) * 100}%`;
+    updateProgress();
 
 
     // RESET FEEDBACK
@@ -173,10 +213,12 @@ function loadStage() {
     nextBtn.classList.add("hidden");
 
 
-    // CREATE OPTIONS
+    // CLEAR OLD OPTIONS
 
     optionsContainer.innerHTML = "";
 
+
+    // CREATE NEW OPTIONS
 
     stage.options.forEach((option, index) => {
 
@@ -213,17 +255,19 @@ function loadStage() {
 }
 
 
+// =====================================
 // CHECK ANSWER
+// =====================================
 
 function checkAnswer(selectedAction, selectedButton) {
 
     const stage = stages[currentStage];
 
     const allButtons =
-        document.querySelectorAll(".option-btn");
+        optionsContainer.querySelectorAll(".option-btn");
 
 
-    // DISABLE ALL OPTIONS
+    // DISABLE OPTIONS
 
     allButtons.forEach(button => {
 
@@ -243,9 +287,11 @@ function checkAnswer(selectedAction, selectedButton) {
 
         feedback.classList.remove("error");
 
-        feedbackTitle.textContent = "✓ PROTOCOL ACCEPTED";
+        feedbackTitle.textContent =
+            "✓ PROTOCOL ACCEPTED";
 
-        feedbackText.textContent = stage.success;
+        feedbackText.textContent =
+            stage.success;
 
         nextBtn.classList.remove("hidden");
 
@@ -260,12 +306,14 @@ function checkAnswer(selectedAction, selectedButton) {
 
         feedback.classList.add("error");
 
-        feedbackTitle.textContent = "✕ ACTION REJECTED";
+        feedbackTitle.textContent =
+            "✕ ACTION REJECTED";
 
-        feedbackText.textContent = stage.error;
+        feedbackText.textContent =
+            stage.error;
 
 
-        // RE-ENABLE OPTIONS
+        // ALLOW RETRY
 
         setTimeout(() => {
 
@@ -275,6 +323,8 @@ function checkAnswer(selectedAction, selectedButton) {
 
             });
 
+            selectedButton.classList.remove("wrong");
+
         }, 700);
 
     }
@@ -282,12 +332,13 @@ function checkAnswer(selectedAction, selectedButton) {
 }
 
 
+// =====================================
 // NEXT STAGE
+// =====================================
 
 nextBtn.addEventListener("click", () => {
 
     currentStage++;
-
 
     if (currentStage < stages.length) {
 
@@ -304,7 +355,9 @@ nextBtn.addEventListener("click", () => {
 });
 
 
+// =====================================
 // COMPLETE GAME
+// =====================================
 
 function completeGame() {
 
@@ -312,23 +365,49 @@ function completeGame() {
 
     completionPanel.classList.remove("hidden");
 
+
+    // COMPLETE PROGRESS
+
     progressBar.style.width = "100%";
 
 
+    // SAVE PAGE 9 COMPLETION
+
     sessionStorage.setItem("page9Completed", "true");
+
+    sessionStorage.setItem("page9Unlocked", "true");
+
+
+    console.log("PAGE 09 COMPLETED SUCCESSFULLY");
 
 }
 
 
+// =====================================
 // CONTINUE TO PAGE 10
+// =====================================
 
 continueBtn.addEventListener("click", () => {
 
-    window.location.href = "page10.html";
+    if (
+        sessionStorage.getItem("page9Completed") === "true"
+    ) {
+
+        window.location.href = "page10.html";
+
+    }
+
+    else {
+
+        alert("Complete all containment decisions first.");
+
+    }
 
 });
 
 
+// =====================================
 // START GAME
+// =====================================
 
 loadStage();
