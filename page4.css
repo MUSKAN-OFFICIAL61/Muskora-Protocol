@@ -1,81 +1,748 @@
-.terminal-screen {
+/* =====================================
+   MUSKORA - PAGE 04
+   MISSION BRIEFING
+===================================== */
+
+
+/* MAIN SCREEN */
+
+.mission-screen {
+
     min-height: 100vh;
-    background: #020607;
-    color: #00e5ff;
-    font-family: monospace;
-}
+    width: 100%;
 
-.terminal-header {
+    position: relative;
+
     display: flex;
-    justify-content: space-between;
-    padding: 22px 30px;
-    border-bottom: 1px solid rgba(0, 229, 255, 0.25);
-    font-size: 12px;
-    letter-spacing: 2px;
-}
+    flex-direction: column;
 
-.terminal-content {
-    width: 800px;
-    max-width: 90%;
-    margin: 80px auto;
-}
-
-.terminal-status {
-    color: #00ff88;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.terminal-content h1 {
-    margin-top: 25px;
-    font-size: 36px;
-    letter-spacing: 5px;
-}
-
-.terminal-message {
-    margin-top: 20px;
-    color: #777;
-    line-height: 1.8;
-    font-size: 12px;
-}
-
-.terminal-output {
-    margin-top: 45px;
-    min-height: 150px;
-    padding: 22px;
-    border: 1px solid rgba(0, 229, 255, 0.25);
-    color: #00ff88;
-    line-height: 2;
-    font-size: 13px;
-}
-
-.command-box {
-    display: flex;
     align-items: center;
-    gap: 12px;
+
+    padding: 110px 0 100px;
+
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 113, 135, 0.12),
+            transparent 65%
+        ),
+        #05090e;
+
+}
+
+
+/* BACKGROUND GRID */
+
+.mission-grid {
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 229, 255, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 229, 255, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 50px 50px;
+
+    pointer-events: none;
+
+}
+
+
+/* BACKGROUND GLOW */
+
+.mission-glow {
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    background: rgba(0, 229, 255, 0.055);
+
+    filter: blur(130px);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+
+/* HEADER */
+
+.mission-header {
+
+    position: absolute;
+
+    top: 38px;
+
+    left: 55px;
+    right: 55px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 2;
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.brand {
+
+    color: var(--cyan);
+
+}
+
+
+.brand-subtitle {
+
+    color: var(--text-secondary);
+
+}
+
+
+.brand-indicator {
+
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 10px;
+
+    background: var(--cyan);
+
+    box-shadow: 0 0 10px var(--cyan);
+
+}
+
+
+.mission-status {
+
+    color: #8ba6b1;
+
+}
+
+
+.status-dot {
+
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 8px;
+
+    border-radius: 50%;
+
+    background: #27e58a;
+
+    box-shadow: 0 0 10px #27e58a;
+
+}
+
+
+/* MAIN CONTAINER */
+
+.mission-container {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(90%, 850px);
+
+}
+
+
+/* TOPLINE */
+
+.mission-topline {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--border);
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: var(--cyan-dim);
+
+}
+
+
+/* MISSION HEADING */
+
+.mission-heading {
+
+    padding: 45px 0 35px;
+
+}
+
+
+.mission-number {
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 18px;
+
+}
+
+
+.mission-number span {
+
+    color: var(--red);
+
+}
+
+
+.mission-heading h1 {
+
+    font-size: clamp(45px, 8vw, 75px);
+
+    line-height: 1.05;
+
+    letter-spacing: 5px;
+
+    color: var(--text-primary);
+
+    margin-bottom: 22px;
+
+}
+
+
+.mission-heading > p {
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    line-height: 2;
+
+    color: var(--cyan);
+
+}
+
+
+/* STORY SECTION */
+
+.mission-story {
+
+    padding: 25px 28px;
+
+    background: rgba(8, 17, 25, 0.8);
+
+    border-left: 2px solid var(--cyan);
+
+    border-top: 1px solid rgba(0, 229, 255, 0.12);
+
+    border-right: 1px solid rgba(0, 229, 255, 0.12);
+
+    border-bottom: 1px solid rgba(0, 229, 255, 0.12);
+
+}
+
+
+.story-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: var(--cyan);
+
+    margin-bottom: 20px;
+
+}
+
+
+.red-indicator {
+
+    width: 7px;
+    height: 7px;
+
+    background: var(--red);
+
+    box-shadow: 0 0 10px var(--red);
+
+}
+
+
+.mission-story h2 {
+
+    font-size: 18px;
+
+    letter-spacing: 1px;
+
+    line-height: 1.5;
+
+    margin-bottom: 15px;
+
+    color: var(--text-primary);
+
+}
+
+
+.mission-story p {
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 12px;
+
+}
+
+
+.mission-story strong {
+
+    color: var(--cyan);
+
+}
+
+
+.mission-story .story-highlight {
+
+    color: var(--text-primary);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+    padding-top: 15px;
+
+    margin-bottom: 0;
+
+}
+
+
+/* DETAILS GRID */
+
+.mission-details {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+
     margin-top: 20px;
+
 }
 
-.command-box input {
-    flex: 1;
-    padding: 13px;
-    background: transparent;
-    border: 1px solid #35555a;
-    color: #00e5ff;
-    font-family: monospace;
-    outline: none;
+
+/* DETAIL CARDS */
+
+.detail-card {
+
+    padding: 25px;
+
+    background: rgba(8, 17, 25, 0.85);
+
+    border: 1px solid rgba(0, 229, 255, 0.15);
+
 }
 
-.command-box button {
-    padding: 13px 20px;
-    background: transparent;
-    border: 1px solid #00e5ff;
-    color: #00e5ff;
-    font-family: monospace;
+
+.detail-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    margin-bottom: 20px;
+
+}
+
+
+.detail-heading > span {
+
+    color: var(--cyan);
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 12px;
+
+}
+
+
+.detail-heading h3 {
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: var(--text-primary);
+
+}
+
+
+/* LISTS */
+
+.detail-card ul {
+
+    list-style: none;
+
+}
+
+
+.detail-card li {
+
+    display: flex;
+
+    gap: 12px;
+
+    align-items: flex-start;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 15px;
+
+}
+
+
+.detail-card li span {
+
+    color: var(--cyan);
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 10px;
+
+}
+
+
+/* WARNING */
+
+.mission-warning {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 17px 20px;
+
+    margin-top: 20px;
+
+    background: rgba(255, 59, 78, 0.045);
+
+    border: 1px solid rgba(255, 59, 78, 0.18);
+
+    color: #b77a82;
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    line-height: 1.8;
+
+}
+
+
+.mission-warning > span {
+
+    color: var(--red);
+
+    font-size: 20px;
+
+}
+
+
+.mission-warning strong {
+
+    color: var(--red);
+
+}
+
+
+/* BUTTON */
+
+.begin-button {
+
+    width: 100%;
+
+    padding: 19px 25px;
+
+    margin-top: 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background: var(--cyan);
+
+    border: 1px solid var(--cyan);
+
+    color: #03080c;
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
     cursor: pointer;
+
+    transition: 0.3s ease;
+
 }
 
-.command-box button:hover {
-    background: #00e5ff;
-    color: #020607;
+
+.begin-button:hover {
+
+    background: transparent;
+
+    color: var(--cyan);
+
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.15);
+
+}
+
+
+.begin-button:disabled {
+
+    opacity: 0.6;
+
+    cursor: wait;
+
+}
+
+
+.button-arrow {
+
+    font-size: 20px;
+
+}
+
+
+/* MESSAGE */
+
+.mission-note {
+
+    text-align: center;
+
+    margin-top: 17px;
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* FOOTER */
+
+.mission-footer {
+
+    position: absolute;
+
+    bottom: 38px;
+
+    left: 55px;
+    right: 55px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #607985;
+
+}
+
+
+/* HUD CORNERS */
+
+.mission-screen .hud-corner {
+
+    position: absolute;
+
+    width: 35px;
+    height: 35px;
+
+    border-color: var(--cyan-dim);
+
+    border-style: solid;
+
+    opacity: 0.65;
+
+}
+
+
+.mission-screen .top-left {
+
+    top: 20px;
+    left: 20px;
+
+    border-width: 1px 0 0 1px;
+
+}
+
+
+.mission-screen .top-right {
+
+    top: 20px;
+    right: 20px;
+
+    border-width: 1px 1px 0 0;
+
+}
+
+
+.mission-screen .bottom-left {
+
+    bottom: 20px;
+    left: 20px;
+
+    border-width: 0 0 1px 1px;
+
+}
+
+
+.mission-screen .bottom-right {
+
+    bottom: 20px;
+    right: 20px;
+
+    border-width: 0 1px 1px 0;
+
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .mission-header {
+
+        left: 35px;
+        right: 35px;
+
+        font-size: 9px;
+
+    }
+
+    .brand-subtitle {
+
+        display: none;
+
+    }
+
+    .mission-details {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .mission-heading h1 {
+
+        font-size: 48px;
+
+    }
+
+    .mission-story {
+
+        padding: 22px 18px;
+
+    }
+
+    .detail-card {
+
+        padding: 22px;
+
+    }
+
+    .mission-footer {
+
+        left: 35px;
+        right: 35px;
+
+        font-size: 8px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+
+    }
+
 }

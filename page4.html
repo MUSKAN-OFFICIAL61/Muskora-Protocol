@@ -5,54 +5,254 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>FILE_0 - Terminal</title>
+    <meta name="description" content="FILE_0 Classified Mission Briefing">
+
+    <title>MISSION BRIEFING | FILE_0</title>
 
     <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="page4.css">
+
 </head>
 
 <body>
 
-    <main class="terminal-screen">
+    <main class="mission-screen">
 
-        <header class="terminal-header">
-            <span>FILE_0 SYSTEM</span>
-            <span>TERMINAL // 01</span>
+        <!-- Background -->
+        <div class="mission-grid"></div>
+        <div class="mission-glow"></div>
+
+
+        <!-- Header -->
+        <header class="mission-header">
+
+            <div class="brand">
+                <span class="brand-indicator"></span>
+                FILE_0
+                <span class="brand-subtitle">/ INTELLIGENCE DIVISION</span>
+            </div>
+
+            <div class="mission-status">
+                <span class="status-dot"></span>
+                CLASSIFIED OPERATION
+            </div>
+
         </header>
 
-        <section class="terminal-content">
 
-            <p class="terminal-status">● CONNECTION ESTABLISHED</p>
+        <!-- Main Content -->
+        <section class="mission-container">
 
-            <h1>ROOT TERMINAL</h1>
 
-            <p class="terminal-message">
-                WELCOME TO THE SYSTEM.
-                <br>
-                SOMETHING IS NOT RIGHT HERE.
+            <!-- Top Label -->
+            <div class="mission-topline">
+
+                <span>MISSION DOSSIER // 004</span>
+
+                <span>CONFIDENTIAL</span>
+
+            </div>
+
+
+            <!-- Mission Heading -->
+            <div class="mission-heading">
+
+                <div class="mission-number">
+                    CASE <span>001</span>
+                </div>
+
+                <h1>THE UNKNOWN<br>SIGNAL</h1>
+
+                <p>
+                    EVERY SYSTEM HAS A SECRET.
+                    THIS ONE HAS BEEN HIDING FOR YEARS.
+                </p>
+
+            </div>
+
+
+            <!-- Mission Story -->
+            <div class="mission-story">
+
+                <div class="story-label">
+                    <span class="red-indicator"></span>
+                    CASE BACKGROUND
+                </div>
+
+                <h2>AN UNIDENTIFIED SIGNAL HAS BEEN DETECTED.</h2>
+
+                <p>
+                    An abandoned digital system has suddenly
+                    become active after years of silence.
+
+                    Its original investigation records were
+                    deleted, its operators disappeared, and
+                    its internal archives remain inaccessible.
+                </p>
+
+                <p>
+                    However, one unexplained file still exists.
+
+                    Its name is <strong>FILE_0</strong>.
+                </p>
+
+                <p class="story-highlight">
+                    Your task is to investigate the system
+                    and discover what happened.
+                </p>
+
+            </div>
+
+
+            <!-- Mission Information -->
+            <div class="mission-details">
+
+
+                <!-- Objectives -->
+                <div class="detail-card">
+
+                    <div class="detail-heading">
+
+                        <span>01</span>
+
+                        <h3>YOUR OBJECTIVES</h3>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            <span>01</span>
+                            Access the system records.
+                        </li>
+
+                        <li>
+                            <span>02</span>
+                            Investigate suspicious files.
+                        </li>
+
+                        <li>
+                            <span>03</span>
+                            Discover hidden information.
+                        </li>
+
+                        <li>
+                            <span>04</span>
+                            Identify the unknown signal.
+                        </li>
+
+                        <li>
+                            <span>05</span>
+                            Uncover the truth behind FILE_0.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Instructions -->
+                <div class="detail-card">
+
+                    <div class="detail-heading">
+
+                        <span>02</span>
+
+                        <h3>HOW TO PLAY</h3>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            <span>01</span>
+                            Explore the available system tools.
+                        </li>
+
+                        <li>
+                            <span>02</span>
+                            Use terminal commands to investigate.
+                        </li>
+
+                        <li>
+                            <span>03</span>
+                            Read documents and collect clues.
+                        </li>
+
+                        <li>
+                            <span>04</span>
+                            Solve puzzles using discovered evidence.
+                        </li>
+
+                        <li>
+                            <span>05</span>
+                            Your decisions may change the outcome.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- Warning -->
+            <div class="mission-warning">
+
+                <span>!</span>
+
+                <div>
+
+                    <strong>WARNING: </strong>
+
+                    NOT ALL INFORMATION FOUND IN THE SYSTEM
+                    SHOULD BE TRUSTED.
+
+                </div>
+
+            </div>
+
+
+            <!-- Begin Button -->
+            <button class="begin-button" id="beginMission">
+
+                <span>BEGIN INVESTIGATION</span>
+
+                <span class="button-arrow">→</span>
+
+            </button>
+
+
+            <p class="mission-note" id="missionMessage">
+                MISSION STATUS: AWAITING AUTHORIZATION
             </p>
 
-            <div class="terminal-output" id="terminalOutput">
-                > SYSTEM INITIALIZED...<br>
-                > WAITING FOR COMMAND...
-            </div>
-
-            <div class="command-box">
-                <span>&gt;</span>
-                <input
-                    type="text"
-                    id="commandInput"
-                    placeholder="ENTER COMMAND..."
-                    autocomplete="off"
-                >
-                <button id="executeButton">EXECUTE</button>
-            </div>
 
         </section>
 
+
+        <!-- Footer -->
+        <footer class="mission-footer">
+
+            <span>FILE_0 // CLASSIFIED RECORDS</span>
+
+            <span>04 / ???</span>
+
+        </footer>
+
+
+        <!-- HUD Corners -->
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+
+
     </main>
+
 
     <script src="page4.js"></script>
 
 </body>
+
 </html>

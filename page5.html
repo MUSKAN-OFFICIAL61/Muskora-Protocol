@@ -5,67 +5,284 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>FILE_0 - Archives</title>
+    <title>ROOT TERMINAL | FILE_0</title>
 
     <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="page5.css">
+
 </head>
 
 <body>
 
-    <main class="archive-screen">
+    <main class="terminal-screen">
 
-        <header class="archive-header">
-            <span>FILE_0 SYSTEM</span>
-            <span>ARCHIVE // 02</span>
+        <!-- HEADER -->
+
+        <header class="terminal-header">
+
+            <div class="brand">
+                <span class="brand-indicator"></span>
+                FILE_0
+                <span class="brand-subtitle">/ ROOT TERMINAL</span>
+            </div>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                CONNECTION ESTABLISHED
+            </div>
+
+            <div class="player-info">
+                OPERATIVE:
+                <span id="playerName">UNKNOWN</span>
+            </div>
+
         </header>
 
-        <section class="archive-content">
 
-            <p class="section-label">SYSTEM // ARCHIVED DATA</p>
+        <!-- MAIN DASHBOARD -->
 
-            <h1>FILE ARCHIVE</h1>
+        <section class="terminal-layout">
 
-            <p class="archive-description">
-                SOME RECORDS HAVE BEEN RESTRICTED.
-                ACCESS THE AVAILABLE FILES TO CONTINUE.
-            </p>
 
-            <div class="file-list">
+            <!-- LEFT PANEL -->
 
-                <button class="file-card" id="file01">
-                    <span>FILE_001</span>
-                    <h2>THE FIRST RECORD</h2>
-                    <p>STATUS: AVAILABLE</p>
-                </button>
+            <aside class="side-panel">
 
-                <button class="file-card locked">
-                    <span>FILE_002</span>
-                    <h2>UNKNOWN SUBJECT</h2>
-                    <p>STATUS: LOCKED</p>
-                </button>
+                <div class="panel-heading">
+                    MISSION OBJECTIVE
+                </div>
 
-                <button class="file-card locked">
-                    <span>FILE_003</span>
-                    <h2>DELETED RECORD</h2>
-                    <p>STATUS: LOCKED</p>
-                </button>
+                <div class="objective-card">
 
-            </div>
+                    <span class="objective-number">CURRENT MISSION // 001</span>
 
-            <div class="file-viewer" id="fileViewer">
-                <p>SELECT A FILE TO VIEW ITS CONTENT.</p>
-            </div>
+                    <h2>THE UNKNOWN SIGNAL</h2>
 
-            <button class="back-button" id="backButton">
-                &lt; BACK TO DASHBOARD
-            </button>
+                    <p>
+                        Investigate the abandoned system
+                        and locate the source of the
+                        unidentified signal.
+                    </p>
+
+                </div>
+
+
+                <div class="panel-heading">
+                    INVESTIGATION PROGRESS
+                </div>
+
+                <div class="progress-info">
+
+                    <span id="progressText">0 / 3 COMPLETED</span>
+
+                    <span id="progressPercent">0%</span>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill" id="progressFill"></div>
+
+                </div>
+
+
+                <div class="objective-list">
+
+                    <div class="objective-item active" id="objective1">
+                        <span>01</span>
+                        Access system records
+                        <span class="task-status">ACTIVE</span>
+                    </div>
+
+                    <div class="objective-item" id="objective2">
+                        <span>02</span>
+                        Locate suspicious files
+                        <span class="task-status">LOCKED</span>
+                    </div>
+
+                    <div class="objective-item" id="objective3">
+                        <span>03</span>
+                        Discover the first clue
+                        <span class="task-status">LOCKED</span>
+                    </div>
+
+                </div>
+
+
+                <div class="panel-footer">
+                    CASE STATUS: IN PROGRESS
+                </div>
+
+            </aside>
+
+
+            <!-- CENTER TERMINAL -->
+
+            <section class="terminal-main">
+
+                <div class="terminal-title">
+
+                    <div>
+                        <span class="terminal-indicator"></span>
+                        ROOT ACCESS TERMINAL
+                    </div>
+
+                    <span class="terminal-version">SYS.V1.0</span>
+
+                </div>
+
+
+                <!-- TERMINAL OUTPUT -->
+
+                <div class="terminal-output" id="terminalOutput">
+
+                    <div class="terminal-line system-line">
+                        FILE_0 SYSTEM INITIALIZED.
+                    </div>
+
+                    <div class="terminal-line system-line">
+                        CONNECTION ESTABLISHED.
+                    </div>
+
+                    <div class="terminal-line system-line">
+                        WELCOME, INVESTIGATOR.
+                    </div>
+
+                    <div class="terminal-line">
+                        ----------------------------------------
+                    </div>
+
+                    <div class="terminal-line">
+                        An unidentified signal has been detected.
+                    </div>
+
+                    <div class="terminal-line">
+                        System records require investigation.
+                    </div>
+
+                    <div class="terminal-line">
+                        Type <span class="highlight">help</span> to view available commands.
+                    </div>
+
+                </div>
+
+
+                <!-- COMMAND INPUT -->
+
+                <form class="command-form" id="commandForm">
+
+                    <label for="commandInput">ROOT ></label>
+
+                    <input
+                        type="text"
+                        id="commandInput"
+                        placeholder="Enter command..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit">
+                        EXECUTE
+                    </button>
+
+                </form>
+
+
+                <div class="terminal-hint">
+                    TIP: TYPE HELP TO DISCOVER AVAILABLE COMMANDS.
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT PANEL -->
+
+            <aside class="side-panel right-panel">
+
+                <div class="panel-heading">
+                    SYSTEM DIRECTORY
+                </div>
+
+
+                <div class="file-list" id="fileList">
+
+                    <div class="file-item">
+                        <span>▣</span>
+                        <div>
+                            <strong>system.log</strong>
+                            <small>SYSTEM RECORD</small>
+                        </div>
+                    </div>
+
+                    <div class="file-item">
+                        <span>▣</span>
+                        <div>
+                            <strong>signal.log</strong>
+                            <small>UNKNOWN SIGNAL</small>
+                        </div>
+                    </div>
+
+                    <div class="file-item">
+                        <span>▣</span>
+                        <div>
+                            <strong>archive.dat</strong>
+                            <small>CLASSIFIED DATA</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="panel-heading clue-heading">
+                    DISCOVERED CLUES
+                </div>
+
+                <div class="clue-box" id="clueBox">
+
+                    <span class="clue-icon">?</span>
+
+                    <p>
+                        No clues discovered yet.
+                    </p>
+
+                </div>
+
+
+                <div class="panel-footer">
+                    DATABASE: ONLINE
+                </div>
+
+            </aside>
+
 
         </section>
 
+
+        <!-- FOOTER -->
+
+        <footer class="terminal-footer">
+
+            <span>FILE_0 // INTERNAL INVESTIGATION SYSTEM</span>
+
+            <span>05 / ???</span>
+
+            <span>ALL ACTIVITIES LOGGED</span>
+
+        </footer>
+
+
+        <!-- HUD -->
+
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+
     </main>
+
 
     <script src="page5.js"></script>
 
 </body>
+
 </html>

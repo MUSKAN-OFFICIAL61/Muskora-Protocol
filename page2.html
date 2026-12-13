@@ -1,164 +1,167 @@
-<!DOCTYPE html>
-<html lang="en">
+\<!DOCTYPE html>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<html lang="en">
 
-    <meta name="description" content="FILE_0 Classified Access Authentication">
-
-    <title>CLASSIFIED ACCESS | FILE_0</title>
-
-    <link rel="stylesheet" href="global.css">
-    <link rel="stylesheet" href="page2.css">
-
-</head>
-
-<body>
-
-    <main class="access-screen">
-
-        <!-- Background Effects -->
-        <div class="access-grid"></div>
-        <div class="access-glow"></div>
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-        <!-- Header -->
-        <header class="access-header">
+<meta name="description" content="FILE_0 Classified Access Authentication">
 
-            <div class="brand">
-                <span class="brand-indicator"></span>
-                FILE_0 <span class="brand-subtitle">/ SECURITY DIVISION</span>
+<title>CLASSIFIED ACCESS | FILE_0</title>
+
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="page2.css">
+```
+
+\</head>
+
+\<body>
+
+```
+<main class="access-screen">
+
+    <!-- Background Effects -->
+    <div class="access-grid"></div>
+    <div class="access-glow"></div>
+
+
+    <!-- Header -->
+    <header class="access-header">
+
+        <div class="brand">
+            <span class="brand-indicator"></span>
+            FILE_0 <span class="brand-subtitle">/ SECURITY DIVISION</span>
+        </div>
+
+        <div class="connection-status">
+            <span class="status-dot"></span>
+            SECURE CONNECTION
+        </div>
+
+    </header>
+
+
+    <!-- Main Access Content -->
+    <section class="access-container">
+
+        <div class="access-topline">
+
+            <span>SECURITY PROTOCOL // 002</span>
+
+            <span>LEVEL 01</span>
+
+        </div>
+
+
+        <!-- Authentication Card -->
+        <div class="access-card">
+
+            <div class="card-icon">
+                <span>⌑</span>
             </div>
 
-            <div class="connection-status">
-                <span class="status-dot"></span>
-                SECURE CONNECTION
-            </div>
+            <p class="card-label">IDENTITY VERIFICATION</p>
 
-        </header>
+            <h1>RESTRICTED<br>ACCESS</h1>
 
-
-        <!-- Main Access Content -->
-        <section class="access-container">
-
-            <div class="access-topline">
-
-                <span>SECURITY PROTOCOL // 002</span>
-
-                <span>LEVEL 01</span>
-
-            </div>
+            <p class="access-description">
+                This system contains confidential investigation
+                records. Authorized identification is required
+                to proceed.
+            </p>
 
 
-            <!-- Authentication Card -->
-            <div class="access-card">
+            <!-- Access Form -->
+            <form id="accessForm">
 
-                <div class="card-icon">
-                    <span>⌑</span>
-                </div>
+                <label for="accessCode">
+                    ENTER ACCESS CODE
+                </label>
 
-                <p class="card-label">IDENTITY VERIFICATION</p>
+                <div class="input-wrapper">
 
-                <h1>RESTRICTED<br>ACCESS</h1>
+                    <span class="input-prefix">&gt;_</span>
 
-                <p class="access-description">
-                    This system contains confidential investigation
-                    records. Authorized identification is required
-                    to proceed.
-                </p>
+                    <input
+                        type="text"
+                        id="accessCode"
+                        name="accessCode"
+                        placeholder="ENTER CODE"
+                        autocomplete="off"
+                        maxlength="20"
+                        required
+                    >
 
-
-                <!-- Access Form -->
-                <form id="accessForm">
-
-                    <label for="accessCode">
-                        ENTER ACCESS CODE
-                    </label>
-
-                    <div class="input-wrapper">
-
-                        <span class="input-prefix">&gt;_</span>
-
-                        <input
-                            type="text"
-                            id="accessCode"
-                            name="accessCode"
-                            placeholder="ENTER CODE"
-                            autocomplete="off"
-                            maxlength="20"
-                            required
-                        >
-
-                    </div>
-
-
-                    <button type="submit" id="verifyButton">
-
-                        <span>VERIFY IDENTITY</span>
-
-                        <span class="button-arrow">→</span>
-
-                    </button>
-
-                </form>
-
-
-                <!-- System Response -->
-                <div
-                    class="system-response"
-                    id="systemResponse"
-                    role="status"
-                    aria-live="polite"
-                >
-                    AWAITING AUTHENTICATION...
                 </div>
 
 
-                <div class="security-warning">
+                <button type="submit" id="verifyButton">
 
-                    <span>!</span>
+                    <span>VERIFY IDENTITY</span>
 
-                    UNAUTHORIZED ACCESS IS PROHIBITED
+                    <span class="button-arrow">→</span>
 
-                </div>
+                </button>
 
+            </form>
+
+
+            <!-- System Response -->
+            <div
+                class="system-response"
+                id="systemResponse"
+                role="status"
+                aria-live="polite"
+            >
+                AWAITING AUTHENTICATION...
             </div>
 
 
-            <!-- Bottom Information -->
-            <div class="access-footer-info">
+            <div class="security-warning">
 
-                <span>ENCRYPTION: ACTIVE</span>
+                <span>!</span>
 
-                <span>SESSION: UNVERIFIED</span>
+                UNAUTHORIZED ACCESS IS PROHIBITED
 
             </div>
 
-        </section>
+        </div>
 
 
-        <!-- Footer -->
-        <footer class="access-footer">
+        <!-- Bottom Information -->
+        <div class="access-footer-info">
 
-            <span>FILE_0 // INTERNAL SYSTEM</span>
+            <span>ENCRYPTION: ACTIVE</span>
 
-            <span>02 / ???</span>
+            <span>SESSION: UNVERIFIED</span>
 
-        </footer>
+        </div>
 
-
-        <!-- HUD Corners -->
-        <div class="hud-corner top-left"></div>
-        <div class="hud-corner top-right"></div>
-        <div class="hud-corner bottom-left"></div>
-        <div class="hud-corner bottom-right"></div>
-
-    </main>
+    </section>
 
 
-    <script src="page2.js"></script>
+    <!-- Footer -->
+    <footer class="access-footer">
 
-</body>
+        <span>FILE_0 // INTERNAL SYSTEM</span>
 
-</html>
+        <span>02 / ???</span>
+
+    </footer>
+
+
+    <!-- HUD Corners -->
+    <div class="hud-corner top-left"></div>
+    <div class="hud-corner top-right"></div>
+    <div class="hud-corner bottom-left"></div>
+    <div class="hud-corner bottom-right"></div>
+
+</main>
+
+
+<script src="page2.js"></script>
+```
+
+\</body>
+
+\</html>

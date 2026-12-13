@@ -1,37 +1,70 @@
-const commandInput = document.getElementById("commandInput");
-const executeButton = document.getElementById("executeButton");
-const terminalOutput = document.getElementById("terminalOutput");
+// =====================================
+// MUSKORA - PAGE 04
+// MISSION BRIEFING
+// =====================================
 
-function executeCommand() {
 
-    const command = commandInput.value.trim().toLowerCase();
+// HTML ELEMENTS
 
-    if (command === "") {
-        return;
-    }
+const beginMission = document.getElementById("beginMission");
 
-    terminalOutput.innerHTML += `<br><br>> ${command}`;
+const missionMessage = document.getElementById("missionMessage");
 
-    if (command === "help") {
-        terminalOutput.innerHTML += "<br>> AVAILABLE: help, status, scan";
-    }
-    else if (command === "status") {
-        terminalOutput.innerHTML += "<br>> SYSTEM: ONLINE";
-    }
-    else if (command === "scan") {
-        terminalOutput.innerHTML += "<br>> UNKNOWN FILE DETECTED...";
-    }
-    else {
-        terminalOutput.innerHTML += "<br>> UNKNOWN COMMAND";
-    }
 
-    commandInput.value = "";
+// CHECK PLAYER ACCESS
+
+if (sessionStorage.getItem("file0Access") !== "granted") {
+
+    window.location.replace("page2.html");
+
 }
 
-executeButton.addEventListener("click", executeCommand);
 
-commandInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        executeCommand();
-    }
+// CHECK PLAYER IDENTITY
+
+const savedPlayer = sessionStorage.getItem("file0Player");
+
+if (!savedPlayer) {
+
+    window.location.replace("page3.html");
+
+}
+
+
+// BEGIN INVESTIGATION EVENT
+
+beginMission.addEventListener("click", function () {
+
+
+    // Prevent multiple clicks
+
+    beginMission.disabled = true;
+
+
+    // Update button
+
+    beginMission.querySelector("span:first-child").textContent =
+        "INITIALIZING INVESTIGATION...";
+
+
+    // Update message
+
+    missionMessage.textContent =
+        "CONNECTING TO ROOT TERMINAL...";
+
+
+    // Save mission status
+
+    sessionStorage.setItem("file0Mission", "started");
+
+
+    // Navigate to terminal
+
+    setTimeout(function () {
+
+        window.location.href = "page5.html";
+
+    }, 1500);
+
+
 });
